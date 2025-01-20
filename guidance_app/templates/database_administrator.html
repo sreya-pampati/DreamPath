@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Administrator Role</title>
+    {% load static %}
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            background: linear-gradient(135deg, #e095e2, #e095e2); /* Gradient background */
+            color: #004d40; /* Teal text color */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ffffff, #ffffff); /* Teal gradient background */
+            color: rgb(0, 0, 0);
+            padding: 20px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .nav {
+            background-color: #4a148c; /* Blue background */
+            color: white;
+            border-radius: 0;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link {
+            color: white !important; /* White text color */
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: #01579b; /* Darker blue on hover */
+            transform: scale(1.05);
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1, h3, h4 {
+            font-family: 'Arial', sans-serif;
+        }
+
+        h3 {
+            color: #4a148c; /* Dark blue */
+        }
+
+        h4 {
+            color: #a86fec; /* Teal */
+        }
+
+        .list-group-item {
+            background-color: #f9f9f9; /* Light blue background */
+            border: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .list-group-item:hover {
+            background-color: #81d4fa; /* Slightly darker blue on hover */
+            transform: scale(1.02);
+        }
+
+        .btn-primary {
+            background-color: #0288d1;
+            border-color: #0288d1;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #01579b;
+            border-color: #01579b;
+            transform: scale(1.05);
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #01579b; /* Dark blue */
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #01579b; /* Underline effect */
+            padding-bottom: 5px;
+        }
+
+        .skill-item {
+            word-wrap: break-word;
+            white-space: normal;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #95d6ff; /* Very light blue */
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .strongest-skill-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #5bc5da, #4ae9ec); /* Dark gradient background */
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+            animation: bounceIn 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strongest-skill-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .strongest-skill-container:hover::before {
+            opacity: 0.7;
+        }
+
+        .strongest-skill {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2e0a0a; /* White text */
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3); /* Semi-transparent black background */
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="text-center my-4">
+        <h1>Database Administrator Role</h1>
+    </header>
+    <nav class="nav justify-content-center mb-4">
+        <a class="nav-link" href="{% url 'home' %}">Home</a>
+        <a class="nav-link" href="{% url 'login' %}">Login</a>
+        <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
+        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
+        <a class="nav-link" href="{% url 'courses' %}">Courses</a>
+        <a class="nav-link" href="{% url 'test' %}">Take a Test</a>
+        <a class="nav-link" href="{% url 'index' %}">Logout</a>
+    </nav>
+    <div class="container">
+        <div class="section">
+            <div class="section-title">Job Description</div>
+            <p>Database administrators (DBAs) design, write, and take care of computer database systems so that the right person can get the information they need at the right time.</p>
+            <p>Database administrators or managers create and maintain databases compatible with their companies’ needs. These information technology (IT) professionals oversee database updates, storage, security, and troubleshooting.</p>
+            <p>Database administrators also back up, restore, and troubleshoot database sets and system access, updating and integrating old programs to implement the latest technology. Database administrators need at least a bachelor’s degree in information science or computer science for most entry-level positions. Depending on the size and complexity of their company or governing body, these professionals may need a master’s degree in database administration or information technology. All database administrators need fundamental knowledge of structured query language (SQL) and software vendor certifications.</p>
+        </div>
+        <div class="section">
+            <div class="section-title">Skills Required</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Good communication, teamwork, and negotiation skills</li>
+                <li class="list-group-item">Familiarity with the main data manipulation languages and the principles of database design</li>
+                <li class="list-group-item">The ability to work to tight deadlines under pressure</li>
+                <li class="list-group-item">Basic understanding of disaster recovery and database backup procedures</li>
+                <li class="list-group-item">A willingness to keep up to date with developments in new technology</li>
+                <li class="list-group-item">An understanding of information legislation, such as the Data Protection Act</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Educational Requirements</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Bachelor’s Degree in Computer Science or Computer Engineering</li>
+                <li class="list-group-item">Advanced knowledge of database structure and theory</li>
+                <li class="list-group-item">Experience with MySQL and MSSQL</li>
+                <li class="list-group-item">All database administrators need fundamental knowledge of structured query language (SQL) and software vendor certifications.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Duties and Responsibilities</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Establish the needs of users and monitor user access and security</li>
+                <li class="list-group-item">Monitor performance and manage parameters to provide fast responses to front-end users</li>
+                <li class="list-group-item">Map out the conceptual design for a planned database</li>
+                <li class="list-group-item">Consider both back-end organization of data and front-end accessibility for end-users</li>
+                <li class="list-group-item">Further refine the physical design to meet system storage requirements</li>
+                <li class="list-group-item">Install and test new versions of the database management system (DBMS)</li>
+                <li class="list-group-item">Develop, manage, and test back-up and recovery plans</li>
+                <li class="list-group-item">Work closely with IT project managers, database programmers, and multimedia programmers</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Salary</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">An entry-level Database Administrator (DBA) with less than 1 year of experience can expect to earn an average total compensation of ₹290,248.</li>
+                <li class="list-group-item">An early career Database Administrator (DBA) with 1-4 years of experience earns an average total compensation of ₹415,224.</li>
+                <li class="list-group-item">A mid-career Database Administrator (DBA) with 5-9 years of experience earns an average total compensation of ₹837,670.</li>
+                <li class="list-group-item">An experienced Database Administrator (DBA) with 10-19 years of experience earns an average total compensation of ₹1,350,361.</li>
+                <li class="list-group-item">In their late career (20 years and higher), employees earn an average total compensation of ₹1,084,793.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Companies Offering Database Administrator Roles</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">IBM</li>
+                <li class="list-group-item">Dell Technologies</li>
+                <li class="list-group-item">Intel Corporation</li>
+                <li class="list-group-item">Tata Consultancy Services</li>
+                <li class="list-group-item">Accenture</li>
+                <li class="list-group-item">Amazon</li>
+                <li class="list-group-item">Capgemini</li>
+                <li class="list-group-item">Oracle</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

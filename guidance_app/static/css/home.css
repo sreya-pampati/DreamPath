@@ -1,0 +1,168 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #444;
+    color: #fff;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background: #333;
+}
+
+nav a {
+    color: #fff;
+    padding: 14px 20px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: #555;
+}
+
+.container {
+    display: flex;
+    padding: 20px;
+    align-items: center;
+}
+
+.image-side {
+    flex: 1;
+}
+
+.image-side img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.text-side {
+    flex: 2;
+    padding-left: 20px;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.test-box {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.test-icon {
+    width: 80px;
+    height: 80px;
+    margin-right: 20px;
+}
+
+.test-info {
+    flex: 1;
+}
+
+.test-info h2 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.test-info p {
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.test-info a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.test-info a:hover {
+    text-decoration: underline;
+}
+/* Add margin to create space between the upper division and the get-started box */
+.get-started-wrapper {
+    display: inline-block; /* Shrinks to fit content size */
+    margin-top: 40px; /* Adjust this value as needed */
+}
+
+.get-started {
+    display: block; /* Makes the <a> tag a block-level element */
+    padding: 8px 12px; /* Reduced padding to make the box smaller */
+    background: #007bff;
+    color: #fff;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-decoration: none; /* Remove underline from link */
+    font-size: 12px; /* Reduced font size */
+    font-weight: bold;
+    font-family: Arial, sans-serif; /* Revert to previous font */
+    width: fit-content; /* Shrink to fit content */
+}
+
+.get-started:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background: #092b4e;
+}
+
+.get-started span {
+    text-decoration: none; /* Remove underline from text by default */
+}
+
+.get-started span:hover {
+    text-decoration: underline;
+}
+
+/* Ensure the text is a link and underline on hover */
+.get-started a {
+    color: #fff; /* Ensure link color matches text color */
+    text-decoration: none; 
+}
+
+.get-started a:hover {
+    text-decoration: underline; 
+}
+
+/* .get-started:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background: #092b4e;
+} */
+
+/* .get-started a {
+    color: #fff;
+    text-decoration: none;
+    display: block; 
+    font-weight: bold;
+} */
+
+/* .get-started a:hover {
+    text-decoration: underline;
+} */
+
+
+footer {
+    background: #444;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+}

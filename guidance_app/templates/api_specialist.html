@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Integration Specialist Role</title>
+    {% load static %}
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            background: linear-gradient(135deg, #e095e2, #e095e2); /* Gradient background */
+            color: #004d40; /* Teal text color */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ffffff, #ffffff); /* Teal gradient background */
+            color: rgb(0, 0, 0);
+            padding: 20px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .nav {
+            background-color: #4a148c; /* Blue background */
+            color: white;
+            border-radius: 0;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link {
+            color: white !important; /* White text color */
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: #01579b; /* Darker blue on hover */
+            transform: scale(1.05);
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1, h3, h4 {
+            font-family: 'Arial', sans-serif;
+        }
+
+        h3 {
+            color: #01579b; /* Dark blue */
+        }
+
+        h4 {
+            color: #00796b; /* Teal */
+        }
+
+        .list-group-item {
+            background-color: #b3e5fc; /* Light blue background */
+            border: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .list-group-item:hover {
+            background-color: #81d4fa; /* Slightly darker blue on hover */
+            transform: scale(1.02);
+        }
+
+        .btn-primary {
+            background-color: #0288d1;
+            border-color: #0288d1;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #01579b;
+            border-color: #01579b;
+            transform: scale(1.05);
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #01579b; /* Dark blue */
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #01579b; /* Underline effect */
+            padding-bottom: 5px;
+        }
+
+        .skill-item {
+            word-wrap: break-word;
+            white-space: normal;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #95d6ff; /* Very light blue */
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .strongest-skill-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #5bc5da, #4ae9ec); /* Dark gradient background */
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+            animation: bounceIn 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strongest-skill-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .strongest-skill-container:hover::before {
+            opacity: 0.7;
+        }
+
+        .strongest-skill {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2e0a0a; /* White text */
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3); /* Semi-transparent black background */
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="text-center my-4">
+        <h1>API Integration Specialist Role</h1>
+    </header>
+    <nav class="nav justify-content-center mb-4">
+        <a class="nav-link" href="{% url 'home' %}">Home</a>
+        <a class="nav-link" href="{% url 'login' %}">Login</a>
+        <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
+        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
+        <a class="nav-link" href="{% url 'courses' %}">Courses</a>
+        <a class="nav-link" href="{% url 'test' %}">Take a Test</a>
+        <a class="nav-link" href="{% url 'index' %}">Logout</a>
+    </nav>
+    <div class="container">
+        <div class="section">
+            <div class="section-title">Job Description</div>
+            <p>An API Integration Specialist is a technical problem solver who assists clients and partners in integrating their systems with APIs. The ideal candidate should be proficient in writing scripts, have a solid understanding of REST web services, and be comfortable with the technical aspects of systems and Application Programming Interfaces (APIs). Beyond technical skills, clear communication (both oral and written) is required, as well as the ability to bridge the gap between business resources and technology teams while communicating effectively with internal and external clients.</p>
+        </div>
+        <div class="section">
+            <div class="section-title">Skills Required</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Proven track record in understanding enterprise APIs and processes.</li>
+                <li class="list-group-item">Experience using APIs and web services to integrate systems.</li>
+                <li class="list-group-item">Excellent verbal and written communication skills, with strong troubleshooting, problem-solving, and analytical abilities.</li>
+                <li class="list-group-item">Ability to understand and articulate technical concepts and derive solutions.</li>
+                <li class="list-group-item">Capability to handle complex and challenging client issues.</li>
+                <li class="list-group-item">Ability to perform under pressure in a high-stakes environment.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Educational Requirements</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">A degree in Computer Science, Information Technology, Business Information Systems, or 2 years of experience working in a technical role with APIs.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Duties and Responsibilities</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Support developers and business users with API integration and functionality through calls and emails.</li>
+                <li class="list-group-item">Assist customers, partners, vendors, and others with all aspects of the API and its documentation.</li>
+                <li class="list-group-item">Guide non-technical users on the outcomes achievable using the API.</li>
+                <li class="list-group-item">Consult business professionals on maximizing API potential for 3rd party integrations.</li>
+                <li class="list-group-item">Collaborate with product and development teams to improve systems.</li>
+                <li class="list-group-item">Use the API to create test scenarios and scripts with expected outcomes for integrations or expanded use.</li>
+                <li class="list-group-item">Identify problems, prioritize them, and arrive at potential solutions.</li>
+                <li class="list-group-item">Act as the Subject Matter Expert on APIs, including integration, documentation, and use cases.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Salary</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">The average salary for an API Integration Specialist is ₹731,000 per annum.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Companies Offering API Integration Specialist Roles</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Uber</li>
+                <li class="list-group-item">Barclays</li>
+                <li class="list-group-item">IBM</li>
+                <li class="list-group-item">Philips</li>
+                <li class="list-group-item">Larsen & Toubro Infotech Limited</li>
+                <li class="list-group-item">Oracle</li>
+                <li class="list-group-item">Bank of America</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

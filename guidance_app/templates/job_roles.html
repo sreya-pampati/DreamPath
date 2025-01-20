@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Roles</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* General Styles */
+        body {
+            background: linear-gradient(135deg, #ffffff, #fffeff); /* Updated to purple gradient */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #030303; /* White text color for better contrast */
+            padding: 20px;
+            font-size: 3rem;
+        }
+
+        /* Job Role Button Container */
+        .job-roles-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Individual Job Role Button Styles */
+        .job-role-btn {
+            background: #9c27b0; /* Updated to purple */
+            color: #ffffff; /* White text color for better readability */
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            text-decoration: none; /* Ensure there's no underline */
+        }
+
+        /* Hover Effects */
+        .job-role-btn:hover {
+            background-color: #7b1fa2; /* Darker purple on hover */
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            color: #f3e5f5; /* Light lavender text color on hover */
+        }
+
+        /* Prevent link color from changing on hover */
+        .job-role-btn:focus, 
+        .job-role-btn:visited, 
+        .job-role-btn:active {
+            color: #ffffff; /* Ensure the text color remains white */
+        }
+
+        /* Responsive Layout for Smaller Screens */
+        @media (max-width: 768px) {
+            .job-role-btn {
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+        }
+
+        /* Animation for Entrance */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .job-role-btn {
+            animation: fadeInUp 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Job Roles Heading -->
+    <h1>Explore Job Roles</h1>
+
+    <!-- Job Roles Buttons -->
+    <div class="job-roles-container">
+        <!-- Loop through job roles -->
+        <a href="{% url 'database_administrator' %}" class="job-role-btn">Database Administrator</a>
+
+        <a href="{% url 'hardware_engineer' %}" class="job-role-btn">Hardware Engineer</a>
+
+        <a href="{% url 'application_support_engineer' %}" class="job-role-btn">Application Support Engineer</a>
+
+        <a href="{% url 'cyber_security_specialist' %}" class="job-role-btn">Cyber Security Specialist</a>
+
+        <a href="{% url 'networking_engineer' %}" class="job-role-btn">Networking Engineer</a>
+
+        <a href="{% url 'software_developer' %}" class="job-role-btn">Software Developer</a>
+
+        <a href="{% url 'api_specialist' %}" class="job-role-btn">API Specialist</a>
+
+        <a href="{% url 'project_manager' %}" class="job-role-btn">Project Manager</a>
+
+        <a href="{% url 'information_security' %}" class="job-role-btn">Information Security Specialist</a>
+
+        <a href="{% url 'technical_writer' %}" class="job-role-btn">Technical Writer</a>
+
+        <a href="{% url 'ai_ml_specialist' %}" class="job-role-btn">AI ML Specialist</a>
+
+        <a href="{% url 'software_tester' %}" class="job-role-btn">Software Tester</a>
+
+        <a href="{% url 'business_analyst' %}" class="job-role-btn">Business Analyst</a>
+
+        <a href="{% url 'customer_service_executive' %}" class="job-role-btn">Customer Service Executive</a>
+
+        <a href="{% url 'data_scientist' %}" class="job-role-btn">Data Scientist</a>
+
+        <a href="{% url 'helpdesk_engineer' %}" class="job-role-btn">Helpdesk Engineer</a>
+
+        <a href="{% url 'graphics_designer' %}" class="job-role-btn">Graphic Designer</a>
+    </div>
+</body>
+</html>

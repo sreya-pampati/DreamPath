@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamPath - Career Starts Here</title>
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            background-color: #fff;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar .logo {
+            width: 120px;
+        }
+
+        .navbar nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .navbar nav ul li a {
+            color: #6a0dad;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar nav ul li a:hover {
+            background-color: #f3e5f5;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-image: url("{% static 'images/header.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(106, 13, 173, 0.7); /* Transparent purple overlay */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding-top: 60px;
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .btn-enroll {
+            background-color: #d72638;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin-top: 40px; /* This margin adjusts ONLY the button's position */
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-enroll:hover {
+            background-color: #e84855;
+        }
+        
+        
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: space-around;
+            padding: 5rem 2rem;
+            background-color: #fff;
+        }
+
+        .feature {
+            text-align: center;
+            max-width: 300px;
+            padding: 2rem;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature h2 {
+            font-size: 1.8rem;
+            color: #6a0dad;
+            margin-bottom: 1rem;
+        }
+
+        .feature p {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #6a0dad;
+            color: white;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <img src="{% static 'images/logo.png' %}" alt="DreamPath Logo" class="logo">
+            <nav>
+                <ul>
+                    <li><a href="{% url 'login' %}">Sign In</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Your Dream Career Awaits</h1>
+            <p>With DreamPath, discover a career path tailored to your strengths, ambitions, and goals. Start your journey today.</p>
+            <br>
+            <a href="{% url 'home' %}" class="btn-enroll">Get Started</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <h2>Personalized Guidance</h2>
+            <p>Receive tailored advice based on your skills and aspirations to lead you to success.</p>
+        </div>
+        <div class="feature">
+            <h2>Industry Expertise</h2>
+            <p>Access insights and tips from experts in your chosen field to stay ahead.</p>
+        </div>
+        <div class="feature">
+            <h2>Comprehensive Resources</h2>
+            <p>Get the tools, materials, and workshops you need to build your career.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 DreamPath | Crafting Careers, Building Futures</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Career Guidance Application</title>
+    {% load static %}
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+   
+    <style>
+        /* Glassy box for the login form */
+        .glassy-box {
+            background: rgba(255, 255, 255, 0.15); /* Light grey color with slight transparency */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+            padding: 30px;
+            margin-top: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Slight border for added effect */
+            animation: fadeIn 2s ease-in-out; /* Fade-in animation */
+            
+        }
+
+        /* Navbar styles */
+        .navbar-custom {
+            background-color: #6a1b9a;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .navbar-custom a {
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar-custom a:hover {
+            background-color: #4a148c;
+            color: #fff;
+        }
+
+        /* Subtle animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Button hover effect */
+        .btn:hover {
+            transform: scale(1.05); /* Slight zoom on hover */
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* Header animation */
+        header h1 {
+            font-size: 3em;
+            animation: slideDown 1.5s ease;
+            
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+            .glassy-box {
+                padding: 20px;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with slide-in effect -->
+    <header class="text-center my-4">
+        <h1>Dream Path</h1>
+    </header>
+
+    <!-- Navbar with centered links -->
+    <nav class="navbar navbar-expand-lg navbar-custom mb-4">
+        <div class="container">
+           
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item mx-2">
+                        <a href="{% url 'home' %}" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a href="{% url 'login' %}" class="nav-link">Login</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a href="{% url 'signup' %}" class="nav-link">Sign Up</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a href="{% url 'contact' %}" class="nav-link">Contact Us</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a href="{% url 'courses' %}" class="nav-link">Courses</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login form section -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <img src="{% static 'images/login.jpg' %}" alt="Login" class="img-fluid rounded">
+            </div>
+            <div class="col-md-6">
+                <div class="glassy-box">
+                    <h1 class="mb-4 text-center">Login</h1>
+                    <form action="{% url 'login' %}" method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            {{ form.username.label_tag }}
+                            {{ form.username }}
+                        </div>
+                        <div class="form-group">
+                            {{ form.password.label_tag }}
+                            {{ form.password }}
+                        </div>
+                        <input type="submit" value="Login" class="btn btn-primary btn-block" style="background-color: #4a148c; border-color: #4a148c;">
+
+                    </form>
+                    <div class="signup-prompt text-center mt-4">
+                        <p>Don't have an account?</p>
+                        <a href="{% url 'signup' %}" class="btn btn-outline-secondary">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

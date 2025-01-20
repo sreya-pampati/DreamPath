@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Support Engineer Role</title>
+    {% load static %}
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            background: linear-gradient(135deg, #e095e2, #e095e2); /* Gradient background */
+            color: #004d40; /* Teal text color */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ffffff, #ffffff); /* Teal gradient background */
+            color: rgb(0, 0, 0);
+            padding: 20px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .nav {
+            background-color: #4a148c; /* Blue background */
+            color: white;
+            border-radius: 0;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .nav-link {
+            color: white !important; /* White text color */
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: #01579b; /* Darker blue on hover */
+            transform: scale(1.05);
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1, h3, h4 {
+            font-family: 'Arial', sans-serif;
+        }
+
+        h3 {
+            color: #01579b; /* Dark blue */
+        }
+
+        h4 {
+            color: #00796b; /* Teal */
+        }
+
+        .list-group-item {
+            background-color: #b3e5fc; /* Light blue background */
+            border: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .list-group-item:hover {
+            background-color: #81d4fa; /* Slightly darker blue on hover */
+            transform: scale(1.02);
+        }
+
+        .btn-primary {
+            background-color: #0288d1;
+            border-color: #0288d1;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #01579b;
+            border-color: #01579b;
+            transform: scale(1.05);
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #01579b; /* Dark blue */
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #01579b; /* Underline effect */
+            padding-bottom: 5px;
+        }
+
+        .skill-item {
+            word-wrap: break-word;
+            white-space: normal;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #95d6ff; /* Very light blue */
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="text-center my-4">
+        <h1>Application Support Engineer Role</h1>
+    </header>
+    <nav class="nav justify-content-center mb-4">
+        <a class="nav-link" href="{% url 'home' %}">Home</a>
+        <a class="nav-link" href="{% url 'login' %}">Login</a>
+        <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
+        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
+        <a class="nav-link" href="{% url 'courses' %}">Courses</a>
+        <a class="nav-link" href="{% url 'test' %}">Take a Test</a>
+        <a class="nav-link" href="{% url 'index' %}">Logout</a>
+    </nav>
+    <div class="container">
+        <div class="section">
+            <div class="section-title">Job Description</div>
+            <p>An Application Support Engineer is an IT professional who provides technical support regarding a spectrum of software used within a specific business sector. The core responsibilities vary depending on the industry, with some focusing on database management while others emphasize the programming aspect of an application, depending on the business needs.</p>
+            <p>Typically part of an IT support team, an Application Support Engineer requires both technical knowledge and strong interpersonal skills to assist users effectively. They often collaborate with other team members and customers, and can be employed internally by a company or work for an agency with several clients.</p>
+        </div>
+        <div class="section">
+            <div class="section-title">Skills Required</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Working knowledge of SQL Databases & basic network configuration</li>
+                <li class="list-group-item">Working knowledge of IT Hardware and Software</li>
+                <li class="list-group-item">Ability to learn and master employer-specific software</li>
+                <li class="list-group-item">Complex problem-solving skills</li>
+                <li class="list-group-item">Strong written and verbal communication skills</li>
+                <li class="list-group-item">Ability to diagnose and address application issues</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Educational Requirements</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Bachelor's degree in Computer Science or related field</li>
+                <li class="list-group-item">Understanding of database management, application development, and computer-related mathematics</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Duties and Responsibilities</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Identifying and evaluating technology solutions</li>
+                <li class="list-group-item">Problem-solving and troubleshooting</li>
+                <li class="list-group-item">Onboarding new users</li>
+                <li class="list-group-item">Identifying potential issues</li>
+                <li class="list-group-item">Collaborating with cross-functional teams</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Salary</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">The national median salary for an Application Support Engineer is approximately ₹51 LPA.</li>
+                <li class="list-group-item">Salaries range from ₹43 LPA to ₹65 LPA depending on experience.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Companies Offering Application Support Engineer Roles</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Accenture</li>
+                <li class="list-group-item">IBM</li>
+                <li class="list-group-item">VivaConnect Pvt. Ltd.</li>
+                <li class="list-group-item">Zwayam</li>
+                <li class="list-group-item">Augnito</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

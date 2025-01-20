@@ -1,0 +1,317 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Career Guidance Application</title>
+    
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #e1bee7);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4a148c;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 1 rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            background-color: #a245dc;
+            padding: 0;
+            text-align: center;
+        }
+        
+        nav a {
+            display: inline-block;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: #4a148c;
+        }
+
+        /* Banner styling */
+        .banner {
+            position: relative;
+            text-align: center;
+            color: white;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: brightness(20%);
+        }
+
+        .banner-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .banner-text h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .banner-text p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #fff;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .get-started-wrapper {
+            margin-top: 20px;
+        }
+        
+        .get-started-button {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            background-color: #4a148c;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .get-started-button:hover {
+            background-color: #6a1b9a;
+            transform: scale(1.05);
+        }
+        
+        .get-started-button:active {
+            background-color: #4a148c;
+            transform: scale(0.95);
+        }
+
+        /* Other sections styling */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            min-height: 80vh;
+            flex-wrap: wrap;
+        }
+
+        .features, .how-it-works, .testimonials, .contact {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: #4a148c;
+            margin-bottom: 20px;
+        }
+
+        section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .features {
+            background-color: #f3e5f5;
+        }
+
+        .feature {
+            display: inline-block;
+            width: 30%;
+            margin: 0 1.5%;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #6a1b9a;
+        }
+
+        .feature p {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .how-it-works {
+            background-color: #e1bee7;
+        }
+
+        .testimonials {
+            background-color: #e0f7fa;
+        }
+
+        .testimonial {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            margin: 20px auto;
+        }
+
+        .testimonial p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .testimonial .author {
+            font-weight: 700;
+            color: #4a148c;
+        }
+
+        .contact {
+            background-color: #6a1b9a;
+            color: white;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        footer {
+            background-color: #4a148c;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .feature {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Dream Path</h1>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="https://poe.com/Our_Assistant" target="_blank">Chatbot</a>
+        <a href="{% url 'courses' %}">Courses</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+
+        {% if user.is_authenticated %}
+            <a href="#" onclick="document.getElementById('logout-form').submit();">Logout</a>
+            <form id="logout-form" action="{% url 'logout' %}" method="post" style="display:none;">
+                {% csrf_token %}
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+        {% endif %}
+    </nav>
+
+    <!-- Banner with About the App -->
+    <div class="banner">
+        <img src="{% static 'images/home.jpg' %}" alt="Career Guidance">
+        <div class="banner-text">
+            <h1>About the App</h1>
+            <p>This application provides personalized career guidance by analyzing your skills and matching them with potential career roles. Our platform offers a range of courses designed to help you develop those skills and find your best career fit.</p>
+            <a href="{% url 'form' %}" class="get-started-wrapper">
+                <div class="get-started-button">
+                    Get Started
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Features</h2>
+        <div class="feature">
+            <h3>Personalized Guidance</h3>
+            <p>Receive career advice based on your unique skills, interests, and experiences to help you find your ideal career path.</p>
+        </div>
+        <div class="feature">
+            <h3>Skill Assessment</h3>
+            <p>Take our comprehensive skill assessments to better understand your strengths and areas of improvement.</p>
+        </div>
+        <div class="feature">
+            <h3>Career Match</h3>
+            <p>Our AI-driven tool matches you with the best-suited career options based on your profile and interests.</p>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <p>Our career guidance system is simple. You fill out a short assessment, and we use Machine Learning and Data Analytics to help find the best career paths for you. We also offer personalized courses to help develop your skills.</p>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2>What Our Users Say</h2>
+        <div class="testimonial">
+            <p>"The career guidance app helped me figure out which career to pursue after graduation. It was extremely easy to use and gave me clear insights about my future career path!"</p>
+            <p class="author">— Sarah M.</p>
+        </div>
+        <div class="testimonial">
+            <p>"I wasn't sure about which direction to take with my career until I used this app. The personalized guidance and skill assessments were incredibly helpful."</p>
+            <p class="author">— John D.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <h2><a href="{% url 'contact' %}" style="color: #fff; text-decoration: underline;">Contact Us</a></h2>
+
+        <p>If you have any questions or need support, feel free to contact us at <a href="mailto:support@careerguidanceapp.com" style="color: #fff; text-decoration: underline;">support@careerguidanceapp.com</a>.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Career Guidance Application</p>
+    </footer>
+
+</body>
+</html>

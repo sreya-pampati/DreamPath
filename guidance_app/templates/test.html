@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Take a Test</title>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/test.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Career Guidance Application</h1>
+    </header>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Sign Up</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'courses' %}">Course</a>
+        <a href="{% url 'test' %}">Test</a>
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %} 
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+    <div class="container">
+        <h1>Select a Skill to Take a Test</h1>
+        <div class="test-list">
+            <div class="test-item">
+                <img src="{% static 'images/database.png' %}" alt="Database Fundamentals" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/sql/trysql.asp?filename=trysql_select_all" target="_blank">Database Fundamentals</a></h2>
+                    <p>Test your knowledge on database fundamentals and SQL.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/architecture.png' %}" alt="Computer Architecture" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_computer_architecture.asp" target="_blank">Computer Architecture</a></h2>
+                    <p>Assess your understanding of computer architecture concepts.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/distributed.png' %}" alt="Distributed Computing Systems" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_distributed_computing.asp" target="_blank">Distributed Computing Systems</a></h2>
+                    <p>Evaluate your knowledge on distributed computing systems.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/security.png' %}" alt="Cyber Security" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_cyber_security.asp" target="_blank">Cyber Security</a></h2>
+                    <p>Check your skills in cyber security.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/networking.png' %}" alt="Networking" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_networking.asp" target="_blank">Networking</a></h2>
+                    <p>Test your knowledge of networking protocols and concepts.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/development.png' %}" alt="Development" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_software_development.asp" target="_blank">Development</a></h2>
+                    <p>Assess your understanding of software development methodologies.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/programming.png' %}" alt="Programming Skills" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/python/python_intro.asp" target="_blank">Programming Skills</a></h2>
+                    <p>Evaluate your programming skills in various languages.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/project_management.png' %}" alt="Project Management" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_project_management.asp" target="_blank">Project Management</a></h2>
+                    <p>Test your project management knowledge.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/forensics.png' %}" alt="Computer Forensics Fundamentals" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_computer_forensics.asp" target="_blank">Computer Forensics Fundamentals</a></h2>
+                    <p>Check your knowledge of digital forensics techniques.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/communication.png' %}" alt="Technical Communication" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_technical_communication.asp" target="_blank">Technical Communication</a></h2>
+                    <p>Evaluate your technical communication skills.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/ai_ml.png' %}" alt="AI and ML" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/ai/" target="_blank">AI and ML</a></h2>
+                    <p>Assess your understanding of Artificial Intelligence and Machine Learning.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/software_engineering.png' %}" alt="Software Engineering" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_software_engineering.asp" target="_blank">Software Engineering</a></h2>
+                    <p>Test your knowledge of software engineering concepts.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/business_analysis.png' %}" alt="Business Analysis" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_business_analysis.asp" target="_blank">Business Analysis</a></h2>
+                    <p>Evaluate your skills in business analysis.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/communication_skills.png' %}" alt="Communication Skills" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_communication_skills.asp" target="_blank">Communication Skills</a></h2>
+                    <p>Assess your communication skills.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/data_science.png' %}" alt="Data Science" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/python/python_ml.asp" target="_blank">Data Science</a></h2>
+                    <p>Test your data science knowledge.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/troubleshooting.png' %}" alt="Troubleshooting Skills" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_troubleshooting.asp" target="_blank">Troubleshooting Skills</a></h2>
+                    <p>Evaluate your troubleshooting skills.</p>
+                </div>
+            </div>
+            <div class="test-item">
+                <img src="{% static 'images/graphics_designing.png' %}" alt="Graphics Designing" class="test-icon">
+                <div class="test-info">
+                    <h2><a href="https://www.w3schools.com/whatis/whatis_graphic_design.asp" target="_blank">Graphics Designing</a></h2>
+                    <p>Test your knowledge of graphic design principles.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

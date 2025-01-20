@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Scientist Role</title>
+    {% load static %}
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            background: linear-gradient(135deg, #e095e2, #e095e2); /* Gradient background */
+            color: #004d40; /* Teal text color */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ffffff, #ffffff); /* Teal gradient background */
+            color: rgb(0, 0, 0);
+            padding: 20px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .nav {
+            background-color: #4a148c; /* Blue background */
+            color: white;
+            border-radius: 0;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link {
+            color: white !important; /* White text color */
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: #01579b; /* Darker blue on hover */
+            transform: scale(1.05);
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1, h3, h4 {
+            font-family: 'Arial', sans-serif;
+        }
+
+        h3 {
+            color: #01579b; /* Dark blue */
+        }
+
+        h4 {
+            color: #00796b; /* Teal */
+        }
+
+        .list-group-item {
+            background-color: #b3e5fc; /* Light blue background */
+            border: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .list-group-item:hover {
+            background-color: #81d4fa; /* Slightly darker blue on hover */
+            transform: scale(1.02);
+        }
+
+        .btn-primary {
+            background-color: #0288d1;
+            border-color: #0288d1;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #01579b;
+            border-color: #01579b;
+            transform: scale(1.05);
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #01579b; /* Dark blue */
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #01579b; /* Underline effect */
+            padding-bottom: 5px;
+        }
+
+        .skill-item {
+            word-wrap: break-word;
+            white-space: normal;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #95d6ff; /* Very light blue */
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .strongest-skill-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #5bc5da, #4ae9ec); /* Dark gradient background */
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+            animation: bounceIn 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strongest-skill-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .strongest-skill-container:hover::before {
+            opacity: 0.7;
+        }
+
+        .strongest-skill {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2e0a0a; /* White text */
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3); /* Semi-transparent black background */
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="text-center my-4">
+        <h1>Data Scientist Role</h1>
+    </header>
+    <nav class="nav justify-content-center mb-4">
+        <a class="nav-link" href="{% url 'home' %}">Home</a>
+        <a class="nav-link" href="{% url 'login' %}">Login</a>
+        <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
+        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
+        <a class="nav-link" href="{% url 'courses' %}">Courses</a>
+        <a class="nav-link" href="{% url 'test' %}">Take a Test</a>
+        <a class="nav-link" href="{% url 'index' %}">Logout</a>
+    </nav>
+    <div class="container">
+        <div class="section">
+            <div class="section-title">Job Description</div>
+            <p>A data scientist is someone who derives value from data by fetching information from various sources and analyzing it to understand business performance and build AI tools that automate processes within the company. Duties typically include creating machine learning-based tools, such as recommendation engines or automated lead scoring systems, and performing statistical analysis.</p>
+        </div>
+        <div class="section">
+            <div class="section-title">Skills Required</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Excellent analytical and problem-solving skills.</li>
+                <li class="list-group-item">Experience with database interrogation and analysis tools, such as Hadoop, SQL, and SAS.</li>
+                <li class="list-group-item">Exceptional communication and presentation skills to explain data analysis to non-specialists.</li>
+                <li class="list-group-item">Planning, time management, and organizational skills.</li>
+                <li class="list-group-item">Ability to deliver under pressure and meet tight deadlines.</li>
+                <li class="list-group-item">Teamwork skills and a collaborative approach to problem-solving.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Educational Requirements</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">BSc/BA in Computer Science, Engineering, or a relevant field; a graduate degree in Data Science or another quantitative field is preferred.</li>
+                <li class="list-group-item">Knowledge of programming languages such as R, Python, SQL, C, or Java, and strong database design and coding skills.</li>
+                <li class="list-group-item">Postgraduate qualifications, such as a Masters or PhD, are useful and often beneficial for career changes or advanced analysis skills.</li>
+                <li class="list-group-item">Typically requires a mathematical, engineering, computer science, or scientific-related degree, although business, economics, psychology, or health degrees with mathematical aptitude and basic programming experience may also be relevant.</li>
+                <li class="list-group-item">Understanding of machine learning and operations research.</li>
+                <li class="list-group-item">Strong math skills (e.g., statistics, algebra).</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Duties and Responsibilities</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Identify valuable data sources and automate collection processes.</li>
+                <li class="list-group-item">Preprocess structured and unstructured data.</li>
+                <li class="list-group-item">Analyze large datasets to discover trends and patterns.</li>
+                <li class="list-group-item">Build predictive models and machine-learning algorithms.</li>
+                <li class="list-group-item">Combine models through ensemble modeling.</li>
+                <li class="list-group-item">Present information using data visualization techniques.</li>
+                <li class="list-group-item">Propose solutions and strategies to business challenges.</li>
+                <li class="list-group-item">Collaborate with engineering and product development teams.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Salary</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Entry-level (less than 1 year experience): ₹536,700</li>
+                <li class="list-group-item">Early career (1-4 years experience): ₹786,214</li>
+                <li class="list-group-item">Mid-career (5-9 years experience): ₹1,393,592</li>
+                <li class="list-group-item">Experienced (10-19 years experience): ₹1,747,802</li>
+                <li class="list-group-item">Late career (20 years and higher): ₹1,100,000</li>
+            </ul>
+        </div>
+        <div class="section">
+            <div class="section-title">Companies Offering Data Scientist Roles</div>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Pinterest</li>
+                <li class="list-group-item">Microsoft</li>
+                <li class="list-group-item">Accenture</li>
+                <li class="list-group-item">Intel</li>
+                <li class="list-group-item">Oracle</li>
+                <li class="list-group-item">Uber</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
