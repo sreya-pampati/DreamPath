@@ -1,278 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Networking Engineer Role</title>
-    {% load static %}
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        /* General Styles */
-        body {
-            background: linear-gradient(135deg, #e095e2, #e095e2); /* Gradient background */
-            color: #004d40; /* Teal text color */
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background: linear-gradient(135deg, #ffffff, #ffffff); /* Teal gradient background */
-            color: rgb(0, 0, 0);
-            padding: 20px;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-            animation: slideInFromTop 1s ease-out;
-        }
-
-        .nav {
-            background-color: #4a148c; /* Blue background */
-            color: white;
-            border-radius: 0;
-            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .nav-link {
-            color: white !important; /* White text color */
-            font-weight: bold;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .nav-link:hover {
-            background-color: #01579b; /* Darker blue on hover */
-            transform: scale(1.05);
-        }
-
-        .container {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-top: 20px;
-            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-in-out;
-        }
-
-        h1, h3, h4 {
-            font-family: 'Arial', sans-serif;
-        }
-
-        h3 {
-            color: #01579b; /* Dark blue */
-        }
-
-        h4 {
-            color: #00796b; /* Teal */
-        }
-
-        .list-group-item {
-            background-color: #b3e5fc; /* Light blue background */
-            border: none;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .list-group-item:hover {
-            background-color: #81d4fa; /* Slightly darker blue on hover */
-            transform: scale(1.02);
-        }
-
-        .btn-primary {
-            background-color: #0288d1;
-            border-color: #0288d1;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #01579b;
-            border-color: #01579b;
-            transform: scale(1.05);
-        }
-
-        .section {
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            color: #01579b; /* Dark blue */
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            border-bottom: 2px solid #01579b; /* Underline effect */
-            padding-bottom: 5px;
-        }
-
-        .skill-item {
-            word-wrap: break-word;
-            white-space: normal;
-            border-radius: 8px;
-            padding: 1rem;
-            margin-bottom: 0.5rem;
-            background: #95d6ff; /* Very light blue */
-            border: 1px solid rgba(0, 0, 0, 0.125);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .skill-item:hover {
-            transform: scale(1.03);
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        .strongest-skill-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #5bc5da, #4ae9ec); /* Dark gradient background */
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
-            animation: bounceIn 1s ease-out;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .strongest-skill-container::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
-        }
-
-        .strongest-skill-container:hover::before {
-            opacity: 0.7;
-        }
-
-        .strongest-skill {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #2e0a0a; /* White text */
-            text-align: center;
-            padding: 1rem;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.3); /* Semi-transparent black background */
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.5);
-            z-index: 1;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInFromTop {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes bounceIn {
-            from {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.1);
-            }
-            to {
-                transform: scale(1);
-            }
-        }
-    </style>
-</head>
-<body>
-    <header class="text-center my-4">
-        <h1>Networking Engineer Role</h1>
-    </header>
-    <nav class="nav justify-content-center mb-4">
-        <a class="nav-link" href="{% url 'home' %}">Home</a>
-        <a class="nav-link" href="{% url 'login' %}">Login</a>
-        <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
-        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
-        <a class="nav-link" href="{% url 'courses' %}">Courses</a>
-        <a class="nav-link" href="{% url 'test' %}">Take a Test</a>
-        <a class="nav-link" href="{% url 'index' %}">Logout</a>
-    </nav>
-    <div class="container">
-        <div class="section">
-            <div class="section-title">Job Description</div>
+{% extends "role_base.html" %}
+{% block title %}Networking Engineer Role{% endblock %}
+{% block role_title %}Networking Engineer Role{% endblock %}
+{% block role_main %}
+    <section class="role-section">
+        <h2>Job Description</h2>
             <p>A Networking Engineer is responsible for maintaining and administering a company's computer networks. Primary duties include maintaining computer networks, hardware, software, and related systems, performing disaster recovery operations, protecting data, software, and hardware from attacks, and replacing faulty network hardware components when necessary. They work closely with network users to identify and resolve potential issues.</p>
-            <p>A Networking Engineer ensures the integrity of a high availability network infrastructure to provide maximum performance for users. They work internally as part of an IT support team or externally in IT networking consultancy firms serving multiple clients.</p>
-        </div>
-        <div class="section">
-            <div class="section-title">Skills Required</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Strong understanding of network infrastructure and network hardware.</li>
-                <li class="list-group-item">Ability to think through problems and visualize solutions.</li>
-                <li class="list-group-item">Ability to implement, administer, and troubleshoot network devices, including wireless access points, firewalls, routers, switches, and controllers.</li>
-                <li class="list-group-item">Knowledge of application transport and network infrastructure protocols.</li>
-                <li class="list-group-item">Ability to create accurate network diagrams and documentation for design and planning.</li>
-                <li class="list-group-item">Provides detailed information for hardware and software selection.</li>
-                <li class="list-group-item">Ability to learn new technology and products using documentation and internet resources.</li>
-                <li class="list-group-item">Ability to work with all levels of staff both inside and outside of IT.</li>
-                <li class="list-group-item">Strong analytical and problem-solving skills.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Educational Requirements</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">A Networking Engineer typically holds a bachelor’s degree in computer science, information technology, or a related field.</li>
-                <li class="list-group-item">Networking certifications can further develop necessary skills and knowledge, such as:</li>
-                <li class="list-group-item">CCIE (Cisco)</li>
-                <li class="list-group-item">CCNP (Cisco)</li>
-                <li class="list-group-item">JNCIE-ENT (Juniper)</li>
-                <li class="list-group-item">Network+ (CompTIA)</li>
-                <li class="list-group-item">WCNA (Wireshark)</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Duties and Responsibilities</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Maintaining and administering computer networks and related computing environments, including systems software, applications software, and hardware.</li>
-                <li class="list-group-item">Performing disaster recovery operations and data backups when required.</li>
-                <li class="list-group-item">Protecting data, software, and hardware by planning and implementing network security measures.</li>
-                <li class="list-group-item">Troubleshooting, diagnosing, and resolving hardware, software, and network problems.</li>
-                <li class="list-group-item">Maintaining and monitoring virus protection software and email applications.</li>
-                <li class="list-group-item">Conferring with network users to resolve system problems.</li>
-                <li class="list-group-item">Designing, configuring, and testing networking software, computer hardware, and operating system software.</li>
-                <li class="list-group-item">Coordinating computer network access and use.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Salary</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">The average salary for a Network Engineer is ₹4,68,500 per year. The starting salary can be around ₹1,65,000, and the highest salaries can exceed ₹9,00,000.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Companies Offering Networking Engineer Roles</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Capgemini Technology Services</li>
-                <li class="list-group-item">Bharti Airtel Limited</li>
-                <li class="list-group-item">ITC Infotech</li>
-                <li class="list-group-item">Reliance Jio Infocomm Ltd.</li>
-                <li class="list-group-item">IBM</li>
-                <li class="list-group-item">Google</li>
-                <li class="list-group-item">Cisco Systems</li>
-            </ul>
-        </div>
-    </div>
-</body>
-</html>
+        <p>A Networking Engineer ensures the integrity of a high availability network infrastructure to provide maximum performance for users. They work internally as part of an IT support team or externally in IT networking consultancy firms serving multiple clients.</p>
+    </section>
+    <section class="role-section">
+        <h2>Skills Required</h2>
+            <ul>
+            <li>Strong understanding of network infrastructure and network hardware.</li>
+            <li>Ability to think through problems and visualize solutions.</li>
+            <li>Ability to implement, administer, and troubleshoot network devices, including wireless access points, firewalls, routers, switches, and controllers.</li>
+            <li>Knowledge of application transport and network infrastructure protocols.</li>
+            <li>Ability to create accurate network diagrams and documentation for design and planning.</li>
+            <li>Provides detailed information for hardware and software selection.</li>
+            <li>Ability to learn new technology and products using documentation and internet resources.</li>
+            <li>Ability to work with all levels of staff both inside and outside of IT.</li>
+            <li>Strong analytical and problem-solving skills.</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Educational Requirements</h2>
+            <ul>
+            <li>A Networking Engineer typically holds a bachelor’s degree in computer science, information technology, or a related field.</li>
+            <li>Networking certifications can further develop necessary skills and knowledge, such as:</li>
+            <li>CCIE (Cisco)</li>
+            <li>CCNP (Cisco)</li>
+            <li>JNCIE-ENT (Juniper)</li>
+            <li>Network+ (CompTIA)</li>
+            <li>WCNA (Wireshark)</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Duties and Responsibilities</h2>
+            <ul>
+            <li>Maintaining and administering computer networks and related computing environments, including systems software, applications software, and hardware.</li>
+            <li>Performing disaster recovery operations and data backups when required.</li>
+            <li>Protecting data, software, and hardware by planning and implementing network security measures.</li>
+            <li>Troubleshooting, diagnosing, and resolving hardware, software, and network problems.</li>
+            <li>Maintaining and monitoring virus protection software and email applications.</li>
+            <li>Conferring with network users to resolve system problems.</li>
+            <li>Designing, configuring, and testing networking software, computer hardware, and operating system software.</li>
+            <li>Coordinating computer network access and use.</li>
+        </ul>
+    </section>
+{% endblock %}
+{% block role_side %}
+    <section class="role-section">
+        <h2>Salary</h2>
+            <ul>
+            <li>The average salary for a Network Engineer is ₹4,68,500 per year. The starting salary can be around ₹1,65,000, and the highest salaries can exceed ₹9,00,000.</li>
+        </ul>
+    </section>
+    <section class="role-section companies">
+        <h2>Companies Offering Networking Engineer Roles</h2>
+            <ul>
+            <li>Capgemini Technology Services</li>
+            <li>Bharti Airtel Limited</li>
+            <li>ITC Infotech</li>
+            <li>Reliance Jio Infocomm Ltd.</li>
+            <li>IBM</li>
+            <li>Google</li>
+            <li>Cisco Systems</li>
+        </ul>
+    </section>
+{% endblock %}

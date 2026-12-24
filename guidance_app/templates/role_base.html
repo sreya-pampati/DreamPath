@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head on-dark">
+    <div class="wrap">
+        <a class="back" href="{% url 'job_roles_page' %}">All job roles</a>
+        <h1>{% block role_title %}{% endblock %}</h1>
+    </div>
+</div>
+<div class="wrap page-body role-grid">
+    <div>{% block role_main %}{% endblock %}</div>
+    <aside class="role-side">{% block role_side %}{% endblock %}</aside>
+</div>
+{% endblock %}

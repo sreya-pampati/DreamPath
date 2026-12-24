@@ -1,191 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hardware Engineer Role</title>
-    {% load static %}
-<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        /* General Styles */
-        body {
-            background: linear-gradient(135deg, #e095e2, #e095e2); /* Gradient background */
-            color: #004d40; /* Teal text color */
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background: linear-gradient(135deg, #ffffff, #ffffff); /* Teal gradient background */
-            color: rgb(0, 0, 0);
-            padding: 20px;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-            animation: slideInFromTop 1s ease-out;
-        }
-
-        .nav {
-            background-color: #4a148c; /* Blue background */
-            color: white;
-            border-radius: 0;
-            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .nav-link {
-            color: white !important; /* White text color */
-            font-weight: bold;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .nav-link:hover {
-            background-color: #01579b; /* Darker blue on hover */
-            transform: scale(1.05);
-        }
-
-        .container {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-top: 20px;
-            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-in-out;
-        }
-
-        h1, h3, h4 {
-            font-family: 'Arial', sans-serif;
-        }
-
-        h3 {
-            color: #01579b; /* Dark blue */
-        }
-
-        h4 {
-            color: #00796b; /* Teal */
-        }
-
-        .list-group-item {
-            background-color: #b3e5fc; /* Light blue background */
-            border: none;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .list-group-item:hover {
-            background-color: #81d4fa; /* Slightly darker blue on hover */
-            transform: scale(1.02);
-        }
-
-        .btn-primary {
-            background-color: #0288d1;
-            border-color: #0288d1;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #01579b;
-            border-color: #01579b;
-            transform: scale(1.05);
-        }
-
-        .section {
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            color: #01579b; /* Dark blue */
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            border-bottom: 2px solid #01579b; /* Underline effect */
-            padding-bottom: 5px;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInFromTop {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
-</head>
-<body>
-    <header class="text-center my-4">
-        <h1>Hardware Engineer Role</h1>
-    </header>
-    <nav class="nav justify-content-center mb-4">
-        <a class="nav-link" href="{% url 'home' %}">Home</a>
-        <a class="nav-link" href="{% url 'login' %}">Login</a>
-        <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
-        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
-        <a class="nav-link" href="{% url 'courses' %}">Courses</a>
-        <a class="nav-link" href="{% url 'test' %}">Take a Test</a>
-        <a class="nav-link" href="{% url 'index' %}">Logout</a>
-    </nav>
-    <div class="container">
-        <div class="section">
-            <div class="section-title">Job Description</div>
+{% extends "role_base.html" %}
+{% block title %}Hardware Engineer Role{% endblock %}
+{% block role_title %}Hardware Engineer Role{% endblock %}
+{% block role_main %}
+    <section class="role-section">
+        <h2>Job Description</h2>
             <p>Hardware engineers design the technology of the future. They create a variety of products, such as video game consoles, mobile phone improvements, and intelligent automotive systems. Hardware engineers often work in research labs, high-tech firms, or academia, with potential leadership roles in senior design or managerial positions.</p>
-        </div>
-        <div class="section">
-            <div class="section-title">Skills Required</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Teamwork – collaborating with other professionals, like software engineers</li>
-                <li class="list-group-item">Creativity – developing innovative designs and solutions</li>
-                <li class="list-group-item">Problem-solving – tackling complex issues with determination</li>
-                <li class="list-group-item">Analytical thinking – critically examining processes to improve outcomes</li>
-                <li class="list-group-item">Multitasking – managing multiple projects and priorities simultaneously</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Educational Requirements</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Bachelor’s degree in computer engineering or similar</li>
-                <li class="list-group-item">Master’s degree or MBA may increase job prospects</li>
-                <li class="list-group-item">Continuous education to stay updated on technological advancements</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Duties and Responsibilities</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Design and test hardware components</li>
-                <li class="list-group-item">Document progress and troubleshoot issues</li>
-                <li class="list-group-item">Collaborate with software engineers and other colleagues</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Salary</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Entry-level: ₹256,973</li>
-                <li class="list-group-item">1-4 years experience: ₹197,626</li>
-                <li class="list-group-item">5-9 years experience: ₹293,614</li>
-                <li class="list-group-item">10-19 years experience: ₹253,148</li>
-                <li class="list-group-item">20+ years experience: ₹394,840</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Companies Offering Hardware Engineer Roles</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Apple</li>
-                <li class="list-group-item">Google</li>
-                <li class="list-group-item">Intel Corporation</li>
-                <li class="list-group-item">IBM</li>
-                <li class="list-group-item">Oracle</li>
-                <li class="list-group-item">Larsen & Toubro</li>
-            </ul>
-        </div>
-    </div>
-</body>
-</html>
+    </section>
+    <section class="role-section">
+        <h2>Skills Required</h2>
+            <ul>
+            <li>Teamwork – collaborating with other professionals, like software engineers</li>
+            <li>Creativity – developing innovative designs and solutions</li>
+            <li>Problem-solving – tackling complex issues with determination</li>
+            <li>Analytical thinking – critically examining processes to improve outcomes</li>
+            <li>Multitasking – managing multiple projects and priorities simultaneously</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Educational Requirements</h2>
+            <ul>
+            <li>Bachelor’s degree in computer engineering or similar</li>
+            <li>Master’s degree or MBA may increase job prospects</li>
+            <li>Continuous education to stay updated on technological advancements</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Duties and Responsibilities</h2>
+            <ul>
+            <li>Design and test hardware components</li>
+            <li>Document progress and troubleshoot issues</li>
+            <li>Collaborate with software engineers and other colleagues</li>
+        </ul>
+    </section>
+{% endblock %}
+{% block role_side %}
+    <section class="role-section">
+        <h2>Salary</h2>
+            <ul>
+            <li>Entry-level: ₹256,973</li>
+            <li>1-4 years experience: ₹197,626</li>
+            <li>5-9 years experience: ₹293,614</li>
+            <li>10-19 years experience: ₹253,148</li>
+            <li>20+ years experience: ₹394,840</li>
+        </ul>
+    </section>
+    <section class="role-section companies">
+        <h2>Companies Offering Hardware Engineer Roles</h2>
+            <ul>
+            <li>Apple</li>
+            <li>Google</li>
+            <li>Intel Corporation</li>
+            <li>IBM</li>
+            <li>Oracle</li>
+            <li>Larsen & Toubro</li>
+        </ul>
+    </section>
+{% endblock %}

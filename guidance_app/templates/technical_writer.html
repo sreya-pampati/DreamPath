@@ -1,270 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Technical Writer Role</title>
-    {% load static %}
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        /* General Styles */
-        body {
-            background: linear-gradient(135deg, #e095e2, #e095e2); /* Gradient background */
-            color: #004d40; /* Teal text color */
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background: linear-gradient(135deg, #ffffff, #ffffff); /* Teal gradient background */
-            color: rgb(0, 0, 0);
-            padding: 20px;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-            animation: slideInFromTop 1s ease-out;
-        }
-
-        .nav {
-            background-color: #4a148c; /* Blue background */
-            color: white;
-            border-radius: 0;
-            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .nav-link {
-            color: white !important; /* White text color */
-            font-weight: bold;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .nav-link:hover {
-            background-color: #01579b; /* Darker blue on hover */
-            transform: scale(1.05);
-        }
-
-        .container {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-top: 20px;
-            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-in-out;
-        }
-
-        h1, h3, h4 {
-            font-family: 'Arial', sans-serif;
-        }
-
-        h3 {
-            color: #01579b; /* Dark blue */
-        }
-
-        h4 {
-            color: #00796b; /* Teal */
-        }
-
-        .list-group-item {
-            background-color: #b3e5fc; /* Light blue background */
-            border: none;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .list-group-item:hover {
-            background-color: #81d4fa; /* Slightly darker blue on hover */
-            transform: scale(1.02);
-        }
-
-        .btn-primary {
-            background-color: #0288d1;
-            border-color: #0288d1;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #01579b;
-            border-color: #01579b;
-            transform: scale(1.05);
-        }
-
-        .section {
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            color: #01579b; /* Dark blue */
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            border-bottom: 2px solid #01579b; /* Underline effect */
-            padding-bottom: 5px;
-        }
-
-        .skill-item {
-            word-wrap: break-word;
-            white-space: normal;
-            border-radius: 8px;
-            padding: 1rem;
-            margin-bottom: 0.5rem;
-            background: #95d6ff; /* Very light blue */
-            border: 1px solid rgba(0, 0, 0, 0.125);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .skill-item:hover {
-            transform: scale(1.03);
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        .strongest-skill-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #5bc5da, #4ae9ec); /* Dark gradient background */
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
-            animation: bounceIn 1s ease-out;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .strongest-skill-container::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
-        }
-
-        .strongest-skill-container:hover::before {
-            opacity: 0.7;
-        }
-
-        .strongest-skill {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #2e0a0a; /* White text */
-            text-align: center;
-            padding: 1rem;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.3); /* Semi-transparent black background */
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.5);
-            z-index: 1;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInFromTop {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes bounceIn {
-            from {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.1);
-            }
-            to {
-                transform: scale(1);
-            }
-        }
-    </style>
-</head>
-<body>
-    <header class="text-center my-4">
-        <h1>Technical Writer Role</h1>
-    </header>
-    <nav class="nav justify-content-center mb-4">
-        <a class="nav-link" href="{% url 'home' %}">Home</a>
-        <a class="nav-link" href="{% url 'login' %}">Login</a>
-        <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
-        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
-        <a class="nav-link" href="{% url 'courses' %}">Courses</a>
-        <a class="nav-link" href="{% url 'test' %}">Take a Test</a>
-        <a class="nav-link" href="{% url 'index' %}">Logout</a>
-    </nav>
-    <div class="container">
-        <div class="section">
-            <div class="section-title">Job Description</div>
+{% extends "role_base.html" %}
+{% block title %}Technical Writer Role{% endblock %}
+{% block role_title %}Technical Writer Role{% endblock %}
+{% block role_main %}
+    <section class="role-section">
+        <h2>Job Description</h2>
             <p>Technical Writers have the expertise to understand and communicate the technical aspects of a digital product to both highly technical and non-technical users. They act as translators, providing users with information that resonates based on their background. Technical Writers are responsible for preparing instruction manuals and articles to communicate complex technical information easily. They also develop, gather, and disseminate technical information among customers, designers, and manufacturers, aiming to produce high-quality and understandable documentation to improve product success.</p>
-        </div>
-        <div class="section">
-            <div class="section-title">Skills Required</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Ability to translate highly technical information into easily understandable information for customers.</li>
-                <li class="list-group-item">Creative skills for using photographs, drawings, diagrams, animation, and charts to enhance user understanding.</li>
-                <li class="list-group-item">Excellent written skills in English.</li>
-                <li class="list-group-item">Excellent communication and teamwork skills, with the ability to consult with subject matter experts in engineering, support, and product management.</li>
-                <li class="list-group-item">Enjoys working collaboratively as part of a team.</li>
-                <li class="list-group-item">Attention to detail with a creative eye.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Educational Requirements</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">A college degree is usually required for a position as a Technical Writer. Knowledge or experience in a technical subject, such as science or engineering, is beneficial.</li>
-                <li class="list-group-item">Employers generally prefer candidates with a bachelor's degree in English or another communications-related subject.</li>
-                <li class="list-group-item">Technical writing jobs may require both a degree and knowledge of a technical field, such as engineering or computer science.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Duties and Responsibilities</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Create operating instructions, how-to manuals, assembly instructions, and FAQ pages to support technical staff, consumers, and other users.</li>
-                <li class="list-group-item">Write for a variety of audiences, from non-technical end users to programmers, system administrators, and integrators.</li>
-                <li class="list-group-item">Prepare, review, revise, and maintain technical documents, including software and systems engineering, system operations, testing, and user documentation.</li>
-                <li class="list-group-item">Gather and analyze technical and product information from various sources to document new or changing product functionality.</li>
-                <li class="list-group-item">Test both the product and its documentation for accuracy and consistency.</li>
-                <li class="list-group-item">Identify problem areas or structural deficiencies and contribute to improvements.</li>
-                <li class="list-group-item">Update existing documentation to reflect changes in functionality.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Salary</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">According to online sources, the national average salary for a Technical Writer in India is ₹5,99,007 per year.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Companies Offering Technical Writer Roles</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Oracle</li>
-                <li class="list-group-item">Wipro</li>
-                <li class="list-group-item">Cognizant</li>
-                <li class="list-group-item">Tata Consultancy Services</li>
-                <li class="list-group-item">Cisco</li>
-                <li class="list-group-item">Cyient</li>
-                <li class="list-group-item">Capgemini</li>
-                <li class="list-group-item">HCL Technologies</li>
-            </ul>
-        </div>
-    </div>
-</body>
-</html>
+    </section>
+    <section class="role-section">
+        <h2>Skills Required</h2>
+            <ul>
+            <li>Ability to translate highly technical information into easily understandable information for customers.</li>
+            <li>Creative skills for using photographs, drawings, diagrams, animation, and charts to enhance user understanding.</li>
+            <li>Excellent written skills in English.</li>
+            <li>Excellent communication and teamwork skills, with the ability to consult with subject matter experts in engineering, support, and product management.</li>
+            <li>Enjoys working collaboratively as part of a team.</li>
+            <li>Attention to detail with a creative eye.</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Educational Requirements</h2>
+            <ul>
+            <li>A college degree is usually required for a position as a Technical Writer. Knowledge or experience in a technical subject, such as science or engineering, is beneficial.</li>
+            <li>Employers generally prefer candidates with a bachelor's degree in English or another communications-related subject.</li>
+            <li>Technical writing jobs may require both a degree and knowledge of a technical field, such as engineering or computer science.</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Duties and Responsibilities</h2>
+            <ul>
+            <li>Create operating instructions, how-to manuals, assembly instructions, and FAQ pages to support technical staff, consumers, and other users.</li>
+            <li>Write for a variety of audiences, from non-technical end users to programmers, system administrators, and integrators.</li>
+            <li>Prepare, review, revise, and maintain technical documents, including software and systems engineering, system operations, testing, and user documentation.</li>
+            <li>Gather and analyze technical and product information from various sources to document new or changing product functionality.</li>
+            <li>Test both the product and its documentation for accuracy and consistency.</li>
+            <li>Identify problem areas or structural deficiencies and contribute to improvements.</li>
+            <li>Update existing documentation to reflect changes in functionality.</li>
+        </ul>
+    </section>
+{% endblock %}
+{% block role_side %}
+    <section class="role-section">
+        <h2>Salary</h2>
+            <ul>
+            <li>According to online sources, the national average salary for a Technical Writer in India is ₹5,99,007 per year.</li>
+        </ul>
+    </section>
+    <section class="role-section companies">
+        <h2>Companies Offering Technical Writer Roles</h2>
+            <ul>
+            <li>Oracle</li>
+            <li>Wipro</li>
+            <li>Cognizant</li>
+            <li>Tata Consultancy Services</li>
+            <li>Cisco</li>
+            <li>Cyient</li>
+            <li>Capgemini</li>
+            <li>HCL Technologies</li>
+        </ul>
+    </section>
+{% endblock %}

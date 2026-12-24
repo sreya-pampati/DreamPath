@@ -1,271 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Graphic Designer Role</title>
-    {% load static %}
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        /* General Styles */
-        body {
-            background: linear-gradient(135deg, #e095e2, #e095e2); /* Gradient background */
-            color: #004d40; /* Teal text color */
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background: linear-gradient(135deg, #ffffff, #ffffff); /* Teal gradient background */
-            color: rgb(0, 0, 0);
-            padding: 20px;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-            animation: slideInFromTop 1s ease-out;
-        }
-
-        .nav {
-            background-color: #4a148c; /* Blue background */
-            color: white;
-            border-radius: 0;
-            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .nav-link {
-            color: white !important; /* White text color */
-            font-weight: bold;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .nav-link:hover {
-            background-color: #01579b; /* Darker blue on hover */
-            transform: scale(1.05);
-        }
-
-        .container {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-top: 20px;
-            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-in-out;
-        }
-
-        h1, h3, h4 {
-            font-family: 'Arial', sans-serif;
-        }
-
-        h3 {
-            color: #01579b; /* Dark blue */
-        }
-
-        h4 {
-            color: #00796b; /* Teal */
-        }
-
-        .list-group-item {
-            background-color: #b3e5fc; /* Light blue background */
-            border: none;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .list-group-item:hover {
-            background-color: #81d4fa; /* Slightly darker blue on hover */
-            transform: scale(1.02);
-        }
-
-        .btn-primary {
-            background-color: #0288d1;
-            border-color: #0288d1;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #01579b;
-            border-color: #01579b;
-            transform: scale(1.05);
-        }
-
-        .section {
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            color: #01579b; /* Dark blue */
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            border-bottom: 2px solid #01579b; /* Underline effect */
-            padding-bottom: 5px;
-        }
-
-        .skill-item {
-            word-wrap: break-word;
-            white-space: normal;
-            border-radius: 8px;
-            padding: 1rem;
-            margin-bottom: 0.5rem;
-            background: #95d6ff; /* Very light blue */
-            border: 1px solid rgba(0, 0, 0, 0.125);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .skill-item:hover {
-            transform: scale(1.03);
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        .strongest-skill-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #5bc5da, #4ae9ec); /* Dark gradient background */
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
-            animation: bounceIn 1s ease-out;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .strongest-skill-container::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
-        }
-
-        .strongest-skill-container:hover::before {
-            opacity: 0.7;
-        }
-
-        .strongest-skill {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #2e0a0a; /* White text */
-            text-align: center;
-            padding: 1rem;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.3); /* Semi-transparent black background */
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.5);
-            z-index: 1;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInFromTop {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes bounceIn {
-            from {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.1);
-            }
-            to {
-                transform: scale(1);
-            }
-        }
-    </style>
-</head>
-<body>
-    <header class="text-center my-4">
-        <h1>Graphic Designer Role</h1>
-    </header>
-    <nav class="nav justify-content-center mb-4">
-        <a class="nav-link" href="{% url 'home' %}">Home</a>
-        <a class="nav-link" href="{% url 'login' %}">Login</a>
-        <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
-        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
-        <a class="nav-link" href="{% url 'courses' %}">Courses</a>
-        <a class="nav-link" href="{% url 'test' %}">Take a Test</a>
-        <a class="nav-link" href="{% url 'index' %}">Logout</a>
-    </nav>
-    <div class="container">
-        <div class="section">
-            <div class="section-title">Job Description</div>
+{% extends "role_base.html" %}
+{% block title %}Graphic Designer Role{% endblock %}
+{% block role_title %}Graphic Designer Role{% endblock %}
+{% block role_main %}
+    <section class="role-section">
+        <h2>Job Description</h2>
             <p>The Graphic Designer role involves defining requirements, visualizing, and creating graphics, including illustrations, logos, layouts, and photos. Graphic Designers shape the visual aspects of various media, including websites, books, magazines, product packaging, and exhibitions. They aim to capture attention and communicate the right message through creative flair and design skills. They use artistic abilities to communicate ideas, inform consumers, and solve problems, working across different industries. Graphic Designers may work independently or as part of a design studio, creative agency, or corporate company.</p>
-        </div>
-        <div class="section">
-            <div class="section-title">Skills Required</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Proven graphic designing experience.</li>
-                <li class="list-group-item">A strong portfolio of illustrations or other graphics.</li>
-                <li class="list-group-item">Familiarity with design software and technologies (such as InDesign, Illustrator, Dreamweaver, Photoshop).</li>
-                <li class="list-group-item">A keen eye for aesthetics and details.</li>
-                <li class="list-group-item">Excellent communication skills.</li>
-                <li class="list-group-item">Ability to work methodically and meet deadlines.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Educational Requirements</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">While entry is open to non-graduates, preference is given to those with relevant degrees. A degree in graphic design is advantageous, or a degree in Design, Fine Arts, or a related field is a plus.</li>
-                <li class="list-group-item">Good knowledge of design software, such as Quark Xpress, InDesign, Illustrator, and photo-editing software like Photoshop is also essential.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Duties and Responsibilities</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Study design briefs and determine requirements.</li>
-                <li class="list-group-item">Schedule projects and define budget constraints.</li>
-                <li class="list-group-item">Conceptualize visuals based on requirements.</li>
-                <li class="list-group-item">Prepare rough drafts and present ideas.</li>
-                <li class="list-group-item">Develop illustrations, logos, and other designs using software or by hand.</li>
-                <li class="list-group-item">Use appropriate colors and layouts for each graphic.</li>
-                <li class="list-group-item">Work with copywriters and creative directors to produce final designs.</li>
-                <li class="list-group-item">Test graphics across various media.</li>
-                <li class="list-group-item">Ensure final graphics and layouts are visually appealing and on-brand.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Salary</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">The average salary for a Graphic Designer in India is ₹305,123 per annum.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Companies Offering Graphic Designer Roles</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Buttercup Advertising Studio</li>
-                <li class="list-group-item">Sigzen Technologies</li>
-                <li class="list-group-item">Mind Digital</li>
-                <li class="list-group-item">Webisdom</li>
-                <li class="list-group-item">Zero Designs</li>
-                <li class="list-group-item">Netgains</li>
-                <li class="list-group-item">Detecvision</li>
-                <li class="list-group-item">WiseLife</li>
-            </ul>
-        </div>
-    </div>
-</body>
-</html>
+    </section>
+    <section class="role-section">
+        <h2>Skills Required</h2>
+            <ul>
+            <li>Proven graphic designing experience.</li>
+            <li>A strong portfolio of illustrations or other graphics.</li>
+            <li>Familiarity with design software and technologies (such as InDesign, Illustrator, Dreamweaver, Photoshop).</li>
+            <li>A keen eye for aesthetics and details.</li>
+            <li>Excellent communication skills.</li>
+            <li>Ability to work methodically and meet deadlines.</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Educational Requirements</h2>
+            <ul>
+            <li>While entry is open to non-graduates, preference is given to those with relevant degrees. A degree in graphic design is advantageous, or a degree in Design, Fine Arts, or a related field is a plus.</li>
+            <li>Good knowledge of design software, such as Quark Xpress, InDesign, Illustrator, and photo-editing software like Photoshop is also essential.</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Duties and Responsibilities</h2>
+            <ul>
+            <li>Study design briefs and determine requirements.</li>
+            <li>Schedule projects and define budget constraints.</li>
+            <li>Conceptualize visuals based on requirements.</li>
+            <li>Prepare rough drafts and present ideas.</li>
+            <li>Develop illustrations, logos, and other designs using software or by hand.</li>
+            <li>Use appropriate colors and layouts for each graphic.</li>
+            <li>Work with copywriters and creative directors to produce final designs.</li>
+            <li>Test graphics across various media.</li>
+            <li>Ensure final graphics and layouts are visually appealing and on-brand.</li>
+        </ul>
+    </section>
+{% endblock %}
+{% block role_side %}
+    <section class="role-section">
+        <h2>Salary</h2>
+            <ul>
+            <li>The average salary for a Graphic Designer in India is ₹305,123 per annum.</li>
+        </ul>
+    </section>
+    <section class="role-section companies">
+        <h2>Companies Offering Graphic Designer Roles</h2>
+            <ul>
+            <li>Buttercup Advertising Studio</li>
+            <li>Sigzen Technologies</li>
+            <li>Mind Digital</li>
+            <li>Webisdom</li>
+            <li>Zero Designs</li>
+            <li>Netgains</li>
+            <li>Detecvision</li>
+            <li>WiseLife</li>
+        </ul>
+    </section>
+{% endblock %}

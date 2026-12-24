@@ -1,268 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Information Security Specialist Role</title>
-    {% load static %}
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        /* General Styles */
-        body {
-            background: linear-gradient(135deg, #e095e2, #e095e2); /* Gradient background */
-            color: #004d40; /* Teal text color */
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background: linear-gradient(135deg, #ffffff, #ffffff); /* Teal gradient background */
-            color: rgb(0, 0, 0);
-            padding: 20px;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-            animation: slideInFromTop 1s ease-out;
-        }
-
-        .nav {
-            background-color: #4a148c; /* Blue background */
-            color: white;
-            border-radius: 0;
-            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .nav-link {
-            color: white !important; /* White text color */
-            font-weight: bold;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .nav-link:hover {
-            background-color: #01579b; /* Darker blue on hover */
-            transform: scale(1.05);
-        }
-
-        .container {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-top: 20px;
-            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-in-out;
-        }
-
-        h1, h3, h4 {
-            font-family: 'Arial', sans-serif;
-        }
-
-        h3 {
-            color: #01579b; /* Dark blue */
-        }
-
-        h4 {
-            color: #00796b; /* Teal */
-        }
-
-        .list-group-item {
-            background-color: #b3e5fc; /* Light blue background */
-            border: none;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .list-group-item:hover {
-            background-color: #81d4fa; /* Slightly darker blue on hover */
-            transform: scale(1.02);
-        }
-
-        .btn-primary {
-            background-color: #0288d1;
-            border-color: #0288d1;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #01579b;
-            border-color: #01579b;
-            transform: scale(1.05);
-        }
-
-        .section {
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            color: #01579b; /* Dark blue */
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            border-bottom: 2px solid #01579b; /* Underline effect */
-            padding-bottom: 5px;
-        }
-
-        .skill-item {
-            word-wrap: break-word;
-            white-space: normal;
-            border-radius: 8px;
-            padding: 1rem;
-            margin-bottom: 0.5rem;
-            background: #95d6ff; /* Very light blue */
-            border: 1px solid rgba(0, 0, 0, 0.125);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .skill-item:hover {
-            transform: scale(1.03);
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        .strongest-skill-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #5bc5da, #4ae9ec); /* Dark gradient background */
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
-            animation: bounceIn 1s ease-out;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .strongest-skill-container::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
-        }
-
-        .strongest-skill-container:hover::before {
-            opacity: 0.7;
-        }
-
-        .strongest-skill {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #2e0a0a; /* White text */
-            text-align: center;
-            padding: 1rem;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.3); /* Semi-transparent black background */
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.5);
-            z-index: 1;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInFromTop {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes bounceIn {
-            from {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.1);
-            }
-            to {
-                transform: scale(1);
-            }
-        }
-    </style>
-</head>
-<body>
-    <header class="text-center my-4">
-        <h1>Information Security Specialist Role</h1>
-    </header>
-    <nav class="nav justify-content-center mb-4">
-        <a class="nav-link" href="{% url 'home' %}">Home</a>
-        <a class="nav-link" href="{% url 'login' %}">Login</a>
-        <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
-        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
-        <a class="nav-link" href="{% url 'courses' %}">Courses</a>
-        <a class="nav-link" href="{% url 'test' %}">Take a Test</a>
-        <a class="nav-link" href="{% url 'index' %}">Logout</a>
-    </nav>
-    <div class="container">
-        <div class="section">
-            <div class="section-title">Job Description</div>
+{% extends "role_base.html" %}
+{% block title %}Information Security Specialist Role{% endblock %}
+{% block role_title %}Information Security Specialist Role{% endblock %}
+{% block role_main %}
+    <section class="role-section">
+        <h2>Job Description</h2>
             <p>The role of an Information Security Specialist involves understanding and mitigating risks related to collecting, storing, and transmitting data in a business setting. The Information Security Specialist sets up security measures to prevent breaches and analyzes any breaches that occur. Responsibilities also include designing, testing, implementing IT security solutions, and ongoing maintenance and monitoring of live production environments. The job involves using tools such as firewalls, spyware, malware detection, and intrusion detection systems to maintain security.</p>
-        </div>
-        <div class="section">
-            <div class="section-title">Skills Required</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Knowledge of current security risks and protocols</li>
-                <li class="list-group-item">Willingness to work on-call during security breaches or emergencies</li>
-                <li class="list-group-item">Good analytical and problem-solving skills</li>
-                <li class="list-group-item">Ability to work under close supervision and independently</li>
-                <li class="list-group-item">Organizational and efficiency skills to work unsupervised</li>
-                <li class="list-group-item">Understanding of relevant programming languages like C#, C++, .NET, Java, Perl, PHP, Python, or Ruby on Rails</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Educational Requirements</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">A Bachelor’s degree in a related field such as Computer Science, IT, or Cybersecurity</li>
-                <li class="list-group-item">Post-secondary degrees in system administration, network security, or related fields are also acceptable</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Duties and Responsibilities</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Analyze existing security systems and recommend changes or improvements</li>
-                <li class="list-group-item">Prepare reports and action plans in the event of a security breach</li>
-                <li class="list-group-item">Organize and conduct tests and “ethical hacks” of the existing security architecture</li>
-                <li class="list-group-item">Monitor the network and provide early warnings of abnormalities or problems</li>
-                <li class="list-group-item">Regularly upgrade systems to remain competitive in security</li>
-                <li class="list-group-item">Communicate system status and inform users of downtime or changes</li>
-                <li class="list-group-item">Keep technical knowledge current through continuing education</li>
-                <li class="list-group-item">Provide system updates and write code fixes</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Salary</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">The average salary for an Information Security Specialist in India is ₹10,03,608 per year, according to online sources.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Companies Offering Information Security Specialist Roles</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Amdocs</li>
-                <li class="list-group-item">American Express</li>
-                <li class="list-group-item">Adobe</li>
-                <li class="list-group-item">IBM</li>
-                <li class="list-group-item">Larsen & Toubro Infotech Limited</li>
-                <li class="list-group-item">Deutsche Bank</li>
-            </ul>
-        </div>
-    </div>
-</body>
-</html>
+    </section>
+    <section class="role-section">
+        <h2>Skills Required</h2>
+            <ul>
+            <li>Knowledge of current security risks and protocols</li>
+            <li>Willingness to work on-call during security breaches or emergencies</li>
+            <li>Good analytical and problem-solving skills</li>
+            <li>Ability to work under close supervision and independently</li>
+            <li>Organizational and efficiency skills to work unsupervised</li>
+            <li>Understanding of relevant programming languages like C#, C++, .NET, Java, Perl, PHP, Python, or Ruby on Rails</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Educational Requirements</h2>
+            <ul>
+            <li>A Bachelor’s degree in a related field such as Computer Science, IT, or Cybersecurity</li>
+            <li>Post-secondary degrees in system administration, network security, or related fields are also acceptable</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Duties and Responsibilities</h2>
+            <ul>
+            <li>Analyze existing security systems and recommend changes or improvements</li>
+            <li>Prepare reports and action plans in the event of a security breach</li>
+            <li>Organize and conduct tests and “ethical hacks” of the existing security architecture</li>
+            <li>Monitor the network and provide early warnings of abnormalities or problems</li>
+            <li>Regularly upgrade systems to remain competitive in security</li>
+            <li>Communicate system status and inform users of downtime or changes</li>
+            <li>Keep technical knowledge current through continuing education</li>
+            <li>Provide system updates and write code fixes</li>
+        </ul>
+    </section>
+{% endblock %}
+{% block role_side %}
+    <section class="role-section">
+        <h2>Salary</h2>
+            <ul>
+            <li>The average salary for an Information Security Specialist in India is ₹10,03,608 per year, according to online sources.</li>
+        </ul>
+    </section>
+    <section class="role-section companies">
+        <h2>Companies Offering Information Security Specialist Roles</h2>
+            <ul>
+            <li>Amdocs</li>
+            <li>American Express</li>
+            <li>Adobe</li>
+            <li>IBM</li>
+            <li>Larsen & Toubro Infotech Limited</li>
+            <li>Deutsche Bank</li>
+        </ul>
+    </section>
+{% endblock %}
