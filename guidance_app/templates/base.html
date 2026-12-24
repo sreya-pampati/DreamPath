@@ -1,0 +1,61 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DreamPath{% endblock %}</title>
+    <link rel="icon" href="{% static 'images/logo.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/dreampath.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="{% url 'index' %}"><img src="{% static 'images/logo.png' %}" alt="">Dream Path</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="site-nav" id="site-nav">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'courses' %}">Courses</a>
+                <a href="{% url 'test' %}">Take a Test</a>
+                <a href="https://poe.com/Our_Assistant" target="_blank" rel="noopener">Chatbot</a>
+                <a href="{% url 'contact' %}">Contact Us</a>
+                {% if user.is_authenticated %}
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a class="nav-cta" href="{% url 'signup' %}">Sign Up</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% if messages %}
+        <div class="wrap" role="status">
+            {% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap"><p>© 2024 DreamPath | Crafting Careers, Building Futures</p></div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('site-nav');
+        document.querySelector('.nav-toggle').addEventListener('click', e => {
+            e.currentTarget.setAttribute('aria-expanded', nav.classList.toggle('open'));
+        });
+        nav.querySelectorAll('a').forEach(a => {
+            if (a.href === location.href) a.setAttribute('aria-current', 'page');
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

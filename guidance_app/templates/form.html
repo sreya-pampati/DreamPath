@@ -1,284 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Career Guidance Form</title>
-    {% load static %}
-    <link rel="stylesheet" type="text/css" href="{% static 'css/form.css' %}">
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <style>
-        /* General Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Lato', sans-serif;
-            background: linear-gradient(135deg, #e0f7fa, #e1bee7);
-            color: #333;
-        }
-
-        header {
-            background-color: #4a148c;
-            color: white; /* White header text */
-            text-align: center;
-            padding: 30px 0;
-            font-size: 2.5rem;
-            font-weight: 700;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            animation: slideInDown 1s ease-in-out;
-        }
-
-        nav {
-            background-color: #6a1b9a;
-            padding: 0;
-            text-align: center;
-        }
-
-        nav form {
-    display: inline-block;
-    margin: 0;
-}
-
-nav form button {
-    background: none;
-    color: white;
-    border: none;
-    padding: 15px 20px;
-    font-size: 1.1rem;
-    font-family: 'Lato', sans-serif;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-nav form button:hover {
-    background-color: #4a148c;
-}
-
-        nav a {
-            display: inline-block;
-            color: white;
-            padding: 15px 20px;
-            font-size: 1.1rem;
-            text-decoration: none;
-            font-weight: 500;
-            transition: background-color 0.3s ease;
-        }
-
-        nav a:hover {
-            background-color: #4a148c;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 50px auto;
-            background-color: rgb(246, 246, 246);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-            animation: fadeIn 1.5s ease-in-out;
-        }
-
-        h1 {
-            text-align: center;
-            color: #000000;
-        }
-
-        .description {
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-            color: #555;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        label {
-            font-size: 1.2rem;
-            color: #4a148c;
-        }
-
-        input[type="number"] {
-            padding: 10px;
-            font-size: 1rem;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-        }
-
-        input[type="number"]:focus {
-            border-color: #6a1b9a;
-            box-shadow: 0 0 8px rgba(106, 27, 154, 0.5);
-        }
-
-        input[type="submit"] {
-            padding: 12px;
-            background-color: #4a148c;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        input[type="submit"]:hover {
-            background-color: #6a1b9a;
-        }
-
-        .skill-evaluation-box {
-            background-color: #edade8;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            margin-bottom: 30px;
-}
-
-            .skill-evaluation-box h2 {
-            font-size: 1.5rem;
-            color: #6a1b9a;
-            margin-bottom: 10px;
-}
-
-            .skill-evaluation-box ul {
-            list-style-type: none;
-            padding: 0;
-}
-
-            .skill-evaluation-box li {
-            font-size: 1.1rem;
-            color: #555;
-            padding: 5px 0;
-}
-
-
-        /* Fade-in and Slide-down animation */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-100%);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
-
-    <script>
-        function validateInput(input) {
-            if (input.value < 0 || input.value > 6) {
-                alert("Number should be between 0-6");
-                input.value = "";
-            }
-        }
-
-        function validateForm() {
-            var inputs = document.querySelectorAll('input[type="number"]');
-            for (var i = 0; i < inputs.length; i++) {
-                if (inputs[i].value === "") {
-                    alert("Please fill all the fields before submitting the form.");
-                    return false;
-                }
-            }
-            return true;
-        }
-    </script>
-</head>
-<body>
-    <header>
-        <h1 style="color: #ddd;">Dream Path</h1>
-    </header>
-
-    <nav>
-        <a href="{% url 'home' %}">Home</a>
-        <a href="https://poe.com/Our_Assistant" target="_blank">Chatbot</a>
-        <a href="{% url 'courses' %}">Courses</a>
-        <a href="{% url 'contact' %}">Contact Us</a>
-        {% if user.is_authenticated %}
-        <a href="#" onclick="document.getElementById('logout-form').submit();">Logout</a>
-        <form id="logout-form" action="{% url 'logout' %}" method="post" style="display: none;">
-            {% csrf_token %}
-        </form>
-        {% else %}
-            <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'signup' %}">Sign Up</a>
-        {% endif %}
-    </nav>
-
-    <div class="container">
-        <h1 >Your Skill Evaluation</h1>
-    
-        <div class="skill-evaluation-box">
-            <h2>Evaluate Your Skills</h2>
-            <p>Please evaluate your skills on a scale from 0 to 6:</p>
-            <ul>
-                <li>0 - Novice</li>
-                <li>1 - Beginner</li>
-                <li>2 - Developing</li>
-                <li>3 - Competent</li>
-                <li>4 - Proficient</li>
-                <li>5 - Advanced</li>
-                <li>6 - Excellent</li>
-            </ul>
-        </div>
-
-        <form method="post" action="{% url 'results' %}" onsubmit="return validateForm()">
-            {% csrf_token %}
-            <label for="Database_Fundamentals">Database Fundamentals:</label>
-            <input type="number" id="Database_Fundamentals" name="Database Fundamentals" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Computer_Architecture">Computer Architecture:</label>
-            <input type="number" id="Computer_Architecture" name="Computer Architecture" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Distributed_Computing_Systems">Distributed Computing Systems:</label>
-            <input type="number" id="Distributed_Computing_Systems" name="Distributed Computing Systems" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Cyber_Security">Cyber Security:</label>
-            <input type="number" id="Cyber_Security" name="Cyber Security" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Networking">Networking:</label>
-            <input type="number" id="Networking" name="Networking" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Development">Development:</label>
-            <input type="number" id="Development" name="Development" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Programming_Skills">Programming Skills:</label>
-            <input type="number" id="Programming_Skills" name="Programming Skills" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Project_Management">Project Management:</label>
-            <input type="number" id="Project_Management" name="Project Management" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Computer_Forensics_Fundamentals">Computer Forensics Fundamentals:</label>
-            <input type="number" id="Computer_Forensics_Fundamentals" name="Computer Forensics Fundamentals" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Technical_Communication">Technical Communication:</label>
-            <input type="number" id="Technical_Communication" name="Technical Communication" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="AI_ML">AI ML:</label>
-            <input type="number" id="AI_ML" name="AI ML" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Software_Engineering">Software Engineering:</label>
-            <input type="number" id="Software_Engineering" name="Software Engineering" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Business_Analysis">Business Analysis:</label>
-            <input type="number" id="Business_Analysis" name="Business Analysis" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Communication_Skills">Communication skills:</label>
-            <input type="number" id="Communication_Skills" name="Communication skills" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Data_Science">Data Science:</label>
-            <input type="number" id="Data_Science" name="Data Science" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-            <label for="Data_Management">Data Management:</label>
-            <input type="number" id="Data_Management" name="Data Management" min="0" max="6" placeholder="0-6" oninput="validateInput(this)"><br>
-
-            <input type="submit" value="Submit">
-        </form>
+{% extends "base.html" %}
+{% block title %}Career Guidance Form{% endblock %}
+{% block content %}
+<div class="page-head on-dark">
+    <div class="wrap">
+        <h1>Your Skill Evaluation</h1>
+        <p class="lede">Please evaluate your skills on a scale from 0 to 6:</p>
+        <ul class="scale">
+            <li><b>0</b> Novice</li>
+            <li><b>1</b> Beginner</li>
+            <li><b>2</b> Developing</li>
+            <li><b>3</b> Competent</li>
+            <li><b>4</b> Proficient</li>
+            <li><b>5</b> Advanced</li>
+            <li><b>6</b> Excellent</li>
+        </ul>
     </div>
-</body>
-</html>
+</div>
+<form class="wrap page-body" method="post" action="{% url 'results' %}" id="skill-form">
+    {% csrf_token %}
+    <div class="ratings">
+        {% include "partials/rating.html" with label="Database Fundamentals" %}
+        {% include "partials/rating.html" with label="Computer Architecture" %}
+        {% include "partials/rating.html" with label="Distributed Computing Systems" %}
+        {% include "partials/rating.html" with label="Cyber Security" %}
+        {% include "partials/rating.html" with label="Networking" %}
+        {% include "partials/rating.html" with label="Development" %}
+        {% include "partials/rating.html" with label="Programming Skills" %}
+        {% include "partials/rating.html" with label="Project Management" %}
+        {% include "partials/rating.html" with label="Computer Forensics Fundamentals" %}
+        {% include "partials/rating.html" with label="Technical Communication" %}
+        {% include "partials/rating.html" with label="AI ML" %}
+        {% include "partials/rating.html" with label="Software Engineering" %}
+        {% include "partials/rating.html" with label="Business Analysis" %}
+        {% include "partials/rating.html" with label="Communication skills" %}
+        {% include "partials/rating.html" with label="Data Science" %}
+        {% include "partials/rating.html" with label="Troubleshooting skills" %}
+        {% include "partials/rating.html" with label="Graphics Designing" %}
+    </div>
+    <div class="submit-bar">
+        <span id="rated" aria-live="polite"></span>
+        <progress id="rated-bar" value="0" aria-label="Skills rated"></progress>
+        <input type="submit" value="Submit" class="btn">
+    </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+    const levels = ['Novice', 'Beginner', 'Developing', 'Competent', 'Proficient', 'Advanced', 'Excellent'];
+    const skillForm = document.getElementById('skill-form');
+    const groups = skillForm.querySelectorAll('.rating');
+    const bar = document.getElementById('rated-bar');
+    function refresh() {
+        let done = 0;
+        groups.forEach(group => {
+            const picked = group.querySelector('input:checked');
+            group.querySelector('output').textContent = picked ? levels[picked.value] : '';
+            if (picked) done++;
+        });
+        bar.max = groups.length;
+        bar.value = done;
+        document.getElementById('rated').textContent = `${done} of ${groups.length} rated`;
+    }
+    skillForm.addEventListener('change', refresh);
+    window.addEventListener('pageshow', refresh);
+    refresh();
+</script>
+{% endblock %}

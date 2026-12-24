@@ -1,271 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Helpdesk Engineer Role</title>
-    {% load static %}
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        /* General Styles */
-        body {
-            background: linear-gradient(135deg, #e095e2, #e095e2); /* Gradient background */
-            color: #004d40; /* Teal text color */
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background: linear-gradient(135deg, #ffffff, #ffffff); /* Teal gradient background */
-            color: rgb(0, 0, 0);
-            padding: 20px;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-            animation: slideInFromTop 1s ease-out;
-        }
-
-        .nav {
-            background-color: #4a148c; /* Blue background */
-            color: white;
-            border-radius: 0;
-            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .nav-link {
-            color: white !important; /* White text color */
-            font-weight: bold;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .nav-link:hover {
-            background-color: #01579b; /* Darker blue on hover */
-            transform: scale(1.05);
-        }
-
-        .container {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-top: 20px;
-            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-in-out;
-        }
-
-        h1, h3, h4 {
-            font-family: 'Arial', sans-serif;
-        }
-
-        h3 {
-            color: #01579b; /* Dark blue */
-        }
-
-        h4 {
-            color: #00796b; /* Teal */
-        }
-
-        .list-group-item {
-            background-color: #b3e5fc; /* Light blue background */
-            border: none;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .list-group-item:hover {
-            background-color: #81d4fa; /* Slightly darker blue on hover */
-            transform: scale(1.02);
-        }
-
-        .btn-primary {
-            background-color: #0288d1;
-            border-color: #0288d1;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #01579b;
-            border-color: #01579b;
-            transform: scale(1.05);
-        }
-
-        .section {
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            color: #01579b; /* Dark blue */
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            border-bottom: 2px solid #01579b; /* Underline effect */
-            padding-bottom: 5px;
-        }
-
-        .skill-item {
-            word-wrap: break-word;
-            white-space: normal;
-            border-radius: 8px;
-            padding: 1rem;
-            margin-bottom: 0.5rem;
-            background: #95d6ff; /* Very light blue */
-            border: 1px solid rgba(0, 0, 0, 0.125);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .skill-item:hover {
-            transform: scale(1.03);
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        .strongest-skill-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #5bc5da, #4ae9ec); /* Dark gradient background */
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
-            animation: bounceIn 1s ease-out;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .strongest-skill-container::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 60%);
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
-        }
-
-        .strongest-skill-container:hover::before {
-            opacity: 0.7;
-        }
-
-        .strongest-skill {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #2e0a0a; /* White text */
-            text-align: center;
-            padding: 1rem;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.3); /* Semi-transparent black background */
-            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.5);
-            z-index: 1;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInFromTop {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes bounceIn {
-            from {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.1);
-            }
-            to {
-                transform: scale(1);
-            }
-        }
-    </style>
-</head>
-<body>
-    <header class="text-center my-4">
-        <h1>Helpdesk Engineer Role</h1>
-    </header>
-    <nav class="nav justify-content-center mb-4">
-        <a class="nav-link" href="{% url 'home' %}">Home</a>
-        <a class="nav-link" href="{% url 'login' %}">Login</a>
-        <a class="nav-link" href="{% url 'signup' %}">Sign Up</a>
-        <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
-        <a class="nav-link" href="{% url 'courses' %}">Courses</a>
-        <a class="nav-link" href="{% url 'test' %}">Take a Test</a>
-        <a class="nav-link" href="{% url 'index' %}">Logout</a>
-    </nav>
-    <div class="container">
-        <div class="section">
-            <div class="section-title">Job Description</div>
+{% extends "role_base.html" %}
+{% block title %}Helpdesk Engineer Role{% endblock %}
+{% block role_title %}Helpdesk Engineer Role{% endblock %}
+{% block role_main %}
+    <section class="role-section">
+        <h2>Job Description</h2>
             <p>Helpdesk Engineers provide technical assistance and support related to computer systems, hardware, and software. They address queries and system/user issues promptly and professionally, working closely with the IT team and interacting with users across the company. Their role includes training users on basic system functions, maintaining daily system performance, troubleshooting problems, and ensuring follow-up and follow-through. Effective communication, technical knowledge, and a customer-oriented attitude are crucial.</p>
-        </div>
-        <div class="section">
-            <div class="section-title">Skills Required</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Proven experience as a help desk technician or customer support role.</li>
-                <li class="list-group-item">Tech-savvy with knowledge of office automation products, databases, and remote control.</li>
-                <li class="list-group-item">Good understanding of computer systems, mobile devices, and other tech products.</li>
-                <li class="list-group-item">Ability to diagnose and resolve basic technical issues.</li>
-                <li class="list-group-item">Proficiency in English.</li>
-                <li class="list-group-item">Excellent communication skills.</li>
-                <li class="list-group-item">Customer-oriented and patient.</li>
-                <li class="list-group-item">General awareness of computer systems, PC repair, and network management.</li>
-                <li class="list-group-item">Understanding and appreciation for information security within systems and user devices.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Educational Requirements</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">A college degree in computer information science or help desk administration is required for entry-level positions. Specialized or niche certificates in PC repair, network administration, or help desk support can also be beneficial.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Duties and Responsibilities</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Monitor and respond quickly to incoming IT issues.</li>
-                <li class="list-group-item">Serve as the first point of contact for technical assistance requests via phone or email.</li>
-                <li class="list-group-item">Perform remote troubleshooting through diagnostic techniques and questions.</li>
-                <li class="list-group-item">Determine the best solution based on the issue and details provided.</li>
-                <li class="list-group-item">Provide accurate information on IT products or services.</li>
-                <li class="list-group-item">Follow up and update customer status and information.</li>
-                <li class="list-group-item">Pass on customer feedback or suggestions to the appropriate internal team.</li>
-                <li class="list-group-item">Identify and suggest possible improvements to procedures.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Salary</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Helpdesk Engineer salaries in India range between ₹1.4 Lakhs to ₹4.7 Lakhs, with an average annual salary of ₹2.4 Lakhs.</li>
-            </ul>
-        </div>
-        <div class="section">
-            <div class="section-title">Companies Offering Helpdesk Engineer Roles</div>
-            <ul class="list-group mb-3">
-                <li class="list-group-item">Wipro</li>
-                <li class="list-group-item">NTT Data</li>
-                <li class="list-group-item">Dell</li>
-                <li class="list-group-item">Reliance Jio Infocomm Ltd.</li>
-                <li class="list-group-item">IBM</li>
-                <li class="list-group-item">Google</li>
-                <li class="list-group-item">Cisco Systems</li>
-            </ul>
-        </div>
-    </div>
-</body>
-</html>
+    </section>
+    <section class="role-section">
+        <h2>Skills Required</h2>
+            <ul>
+            <li>Proven experience as a help desk technician or customer support role.</li>
+            <li>Tech-savvy with knowledge of office automation products, databases, and remote control.</li>
+            <li>Good understanding of computer systems, mobile devices, and other tech products.</li>
+            <li>Ability to diagnose and resolve basic technical issues.</li>
+            <li>Proficiency in English.</li>
+            <li>Excellent communication skills.</li>
+            <li>Customer-oriented and patient.</li>
+            <li>General awareness of computer systems, PC repair, and network management.</li>
+            <li>Understanding and appreciation for information security within systems and user devices.</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Educational Requirements</h2>
+            <ul>
+            <li>A college degree in computer information science or help desk administration is required for entry-level positions. Specialized or niche certificates in PC repair, network administration, or help desk support can also be beneficial.</li>
+        </ul>
+    </section>
+    <section class="role-section">
+        <h2>Duties and Responsibilities</h2>
+            <ul>
+            <li>Monitor and respond quickly to incoming IT issues.</li>
+            <li>Serve as the first point of contact for technical assistance requests via phone or email.</li>
+            <li>Perform remote troubleshooting through diagnostic techniques and questions.</li>
+            <li>Determine the best solution based on the issue and details provided.</li>
+            <li>Provide accurate information on IT products or services.</li>
+            <li>Follow up and update customer status and information.</li>
+            <li>Pass on customer feedback or suggestions to the appropriate internal team.</li>
+            <li>Identify and suggest possible improvements to procedures.</li>
+        </ul>
+    </section>
+{% endblock %}
+{% block role_side %}
+    <section class="role-section">
+        <h2>Salary</h2>
+            <ul>
+            <li>Helpdesk Engineer salaries in India range between ₹1.4 Lakhs to ₹4.7 Lakhs, with an average annual salary of ₹2.4 Lakhs.</li>
+        </ul>
+    </section>
+    <section class="role-section companies">
+        <h2>Companies Offering Helpdesk Engineer Roles</h2>
+            <ul>
+            <li>Wipro</li>
+            <li>NTT Data</li>
+            <li>Dell</li>
+            <li>Reliance Jio Infocomm Ltd.</li>
+            <li>IBM</li>
+            <li>Google</li>
+            <li>Cisco Systems</li>
+        </ul>
+    </section>
+{% endblock %}

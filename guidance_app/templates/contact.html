@@ -1,215 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us</title>
-    {% load static %}
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f8ff;
-            color: #ffffff;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background-color: #4a148c;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            font-size: 2.5em;
-            text-transform: uppercase;
-        }
-
-        nav {
-            text-align: center;
-            background-color: #4a148c;
-            padding: 15px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            padding: 10px 20px;
-            margin: 0 5px;
-            font-size: 1.1em;
-            transition: background-color 0.3s ease;
-        }
-
-        nav a:hover {
-            background-color: #e9a1f9;
-            border-radius: 5px;
-        }
-
-        nav form {
-            display: inline-block;
-            margin-left: 10px;
-        }
-
-        nav button {
-            background-color: #f0f8ff;
-            color: #333;
-            border: none;
-            padding: 10px 20px;
-            cursor: pointer;
-            border-radius: 5px;
-            font-size: 1.1em;
-            transition: background-color 0.3s ease;
-        }
-
-        nav button:hover {
-            background-color: #e88cf8;
-            color: white;
-        }
-
-        .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 50px;
-            animation: fadeIn 1.5s ease-in-out;
-        }
-
-        .image-side img {
-            max-width: 80%;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            animation: slideInLeft 1.5s ease-in-out;
-        }
-
-        .text-side {
-            width: 600px;
-            background-color: #4a148c;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            animation: slideInRight 1.5s ease-in-out;
-        }
-
-        .text-side h1 {
-            font-size: 1.5em;
-            margin-bottom: 20px;
-            color: #cd3ceb;
-            text-align: center;
-        }
-
-        .text-side label {
-            display: block;
-            margin-bottom: 10px;
-            color: #cd6ef0;
-        }
-
-        .text-side input[type="text"],
-        .text-side input[type="email"],
-        .text-side textarea {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 1em;
-        }
-
-        .text-side textarea {
-            height: 60px;
-        }
-
-        .text-side input[type="submit"] {
-            background-color: #1e90ff;
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 5px;
-            font-size: 1.1em;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-            width: 100%;
-        }
-
-        .text-side input[type="submit"]:hover {
-            background-color: #104e8b;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes slideInLeft {
-            from {
-                transform: translateX(-100%);
-            }
-            to {
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideInRight {
-            from {
-                transform: translateX(100%);
-            }
-            to {
-                transform: translateX(0);
-            }
-        }
-    </style>
-</head>
-<body>
-    <header>
-        Dream Path
-    </header>
-    <nav>
-        <div class="nav-links">
-            <a href="{% url 'home' %}">Home</a>
-            <a href="https://poe.com/Our_Assistant" target="_blank">Chatbot</a>
-            <a href="{% url 'courses' %}">Courses</a>
-            <a href="{% url 'contact' %}">Contact Us</a>
-           
-            {% if user.is_authenticated %}
-            <form id="logout-form" action="{% url 'logout' %}" method="post">
-                {% csrf_token %}
-                <a href="{% url 'home' %}"> Logout</a>
-            </form>
-            {% else %}
-            <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'signup' %}">Sign Up</a>
-            {% endif %}
-        </div>
-    </nav>
-    
-    <div class="container">
-        <div class="image-side">
-            <img src="{% static 'images/contact.jpg' %}" alt="Contact Us">
-        </div>
-        <div class="text-side">
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Contact Us{% endblock %}
+{% block content %}
+<div class="wrap">
+    <div class="auth">
+        <div class="auth-art cover"><img src="{% static 'images/contact.jpg' %}" alt=""></div>
+        <div class="auth-form">
             <h1>Contact Us</h1>
             <form action="/contact" method="post">
-                <label for="name">Name:</label>
-                {% if user.is_authenticated %}
-                    <input type="text" id="name" name="name" value="{{ user.first_name }}" disabled>
-                {% else %}
-                    <input type="text" id="name" name="name">
-                {% endif %}
-
-                <label for="email">Email:</label>
-                {% if user.is_authenticated %}
-                    <input type="email" id="email" name="email" value="{{ user.email }}" disabled>
-                {% else %}
-                    <input type="email" id="email" name="email">
-                {% endif %}
-
-                <label for="message">Message:</label>
-                <textarea id="message" name="message" rows="4"></textarea><br>
-                <input type="submit" value="Send Message">
+                <div class="field">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name"{% if user.is_authenticated %} value="{{ user.first_name }}" disabled{% endif %}>
+                </div>
+                <div class="field">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email"{% if user.is_authenticated %} value="{{ user.email }}" disabled{% endif %}>
+                </div>
+                <div class="field">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4"></textarea>
+                </div>
+                <input type="submit" value="Send Message" class="btn">
             </form>
         </div>
     </div>
-</body>
-</html>
-
+</div>
+{% endblock %}

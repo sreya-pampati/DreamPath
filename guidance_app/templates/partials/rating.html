@@ -1,0 +1,7 @@
+<fieldset class="rating">
+    <legend>{{ label }}</legend>
+    <output aria-hidden="true"></output>
+    <div class="rating-options">
+        {% for n in "0123456" %}<label><input type="radio" name="{{ label }}" value="{{ n }}" required><span>{{ n }}</span></label>{% endfor %}
+    </div>
+</fieldset>

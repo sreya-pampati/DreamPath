@@ -1,172 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration</title>
-    {% load static %}
-    <style>
-   body {
-    font-family: Arial, sans-serif;
-    background-color: #f3e6ff;
-    color: #333;
-    margin: 0;
-    padding: 0;
-}
-
-header {
-    background-color: #6a0dad;
-    color: white;
-    padding: 20px;
-    text-align: center;
-    text-transform: uppercase;
-}
-
-nav {
-    background-color: #4b0082;
-    padding: 15px;
-    text-align: center;
-}
-
-nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-nav ul li {
-    display: inline;
-    margin: 0 10px;
-}
-
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    padding: 10px 20px;
-    font-size: 1.1em;
-    transition: background-color 0.3s ease;
-}
-
-nav ul li a:hover {
-    background-color: #6a0dad;
-    border-radius: 5px;
-}
-
-.container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 110vh;
-    padding: 20px;
-}
-
-.card {
-    background-color: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 400px;
-    padding: 20px;
-}
-
-.card-header h1 {
-    text-align: center;
-    color: #6a0dad;
-    margin-bottom: 20px;
-}
-
-form {
-    display: flex;
-    flex-direction: column;
-}
-
-form label {
-    font-weight: bold;
-    color: #4b0082;
-    margin-bottom: 5px;
-}
-
-form input[type="text"],
-form input[type="email"],
-form input[type="password"] {
-    padding: 10px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 1em;
-}
-
-button {
-    background-color: #6a0dad;
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 5px;
-    font-size: 1.2em;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-button:hover {
-    background-color: #4b0082;
-}
-
-.already-have-account {
-    text-align: center;
-    margin-top: 20px;
-}
-
-.already-have-account a {
-    color: #6a0dad;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.already-have-account a:hover {
-    color: #4b0082;
-}
-
-    </style>
-</head>
-<body>
-    <header>
-        <h1>Dream Path</h1>
-    </header>
-
-    <nav>
-        <ul>
-            <li><a href="{% url 'home' %}">Home</a></li>
-            <li><a href="{% url 'contact' %}">Contact Us</a></li>
-            <li><a href="{% url 'courses' %}">Courses</a></li>
-        </ul>
-    </nav>
-
-    <div class="container">
-        <div class="card">
-            <div class="card-header">
-                <h1>Registration</h1>
-            </div>
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Registration{% endblock %}
+{% block content %}
+<div class="wrap">
+    <div class="auth">
+        <div class="auth-art cover"><img src="{% static 'images/signup.jpg' %}" alt=""></div>
+        <div class="auth-form">
+            <h1>Registration</h1>
             <form method="post" action="{% url 'signup' %}">
                 {% csrf_token %}
                 {{ form.non_field_errors }}
-                {{ form.username.label_tag }}
-                {{ form.username }}
-                {{ form.first_name.label_tag }}
-                {{ form.first_name }}
-                {{ form.last_name.label_tag }}
-                {{ form.last_name }}
-                {{ form.email.label_tag }}
-                {{ form.email }}
-                {{ form.password1.label_tag }}
-                {{ form.password1 }}
-                {{ form.password2.label_tag }}
-                {{ form.password2 }}
-                <button type="submit">Register</button>
+                {% include "partials/field.html" with field=form.username %}
+                <div class="field-pair">
+                    {% include "partials/field.html" with field=form.first_name %}
+                    {% include "partials/field.html" with field=form.last_name %}
+                </div>
+                {% include "partials/field.html" with field=form.email %}
+                {% include "partials/field.html" with field=form.password1 %}
+                {% include "partials/field.html" with field=form.password2 %}
+                <button type="submit" class="btn">Register</button>
             </form>
-            <div class="already-have-account">
-                <p>Already have an account? <a href="{% url 'login' %}">Login here</a>.</p>
-            </div>
+            <p class="switch">Already have an account? <a href="{% url 'login' %}">Login here</a>.</p>
         </div>
     </div>
-</body>
-</html>
-
+</div>
+{% endblock %}

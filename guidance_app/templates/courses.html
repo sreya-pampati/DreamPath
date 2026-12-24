@@ -1,217 +1,80 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Courses</title>
-    {% load static %}
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f8ff; /* Light blue background for the whole page */
-        }
-
-        header {
-            background-color: #48148c; /* Dodger blue */
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        nav {
-            background-color: #4a148c; /* Blue nav bar */
-            padding: 10px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-            transition: color 0.3s ease-in-out;
-        }
-
-        nav a:hover {
-            color: #ffdd57; /* Hover color for links */
-        }
-
-        .container {
-            padding: 20px;
-        }
-
-        .text-side h1 {
-            color: #1e90ff;
-            text-align: center;
-        }
-
-        .course-list {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-        }
-
-        .course-item {
-            background-color: #ffbffa; /* Very light blue background for each course box */
-            border: 1px solid #ffbffa; /* Light steel blue border */
-            border-radius: 10px;
-            width: 200px; /* Smaller width */
-            margin: 15px;
-            padding: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .course-item:hover {
-            transform: translateY(-10px) scale(1.1); /* Enlarges and moves the box slightly upwards */
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-            border-color: #4a148c; /* Border color changes on hover */
-        }
-
-        .course-icon {
-            width: 100%;
-            height: auto;
-            border-radius: 5px;
-            transition: transform 0.3s ease-in-out;
-        }
-
-        .course-icon:hover {
-            transform: scale(1.1); /* Image zooms in on hover */
-        }
-
-        .course-info h2 {
-            color: #4a148c;
-            font-size: 18px; /* Adjusted font size */
-            margin-top: 10px;
-            transition: color 0.3s ease-in-out;
-        }
-
-        .course-info h2:hover {
-            color: #000000; /* Title color changes on hover */
-        }
-
-        .course-info p {
-            color: #333;
-            font-size: 14px;
-            line-height: 1.4;
-            transition: color 0.3s ease-in-out;
-        }
-
-        .course-info p:hover {
-            color: #1e90ff; /* Text color changes on hover */
-        }
-
-        .course-info a {
-            text-decoration: none;
-            color: #4a148c;
-            font-weight: bold;
-            transition: color 0.3s ease-in-out;
-        }
-
-        .course-info a:hover {
-            color: #000000; /* Link color changes on hover */
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <h1>Dream Path</h1>
-    </header>
-    <nav>
-        <a href="{% url 'home' %}">Home</a>
-        <a href="https://poe.com/Our_Assistant" target="_blank">Chatbot</a>
-        <a href="{% url 'courses' %}">Courses</a>
-        <a href="{% url 'contact' %}">Contact Us</a>
-        {% if user.is_authenticated %}
-        <a href="#" onclick="document.getElementById('logout-form').submit();">Logout</a>
-        <form id="logout-form" action="{% url 'logout' %}" method="post" style="display:none;">
-            {% csrf_token %}
-        </form>
-        {% else %}
-            <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'signup' %}">Sign Up</a>
-        {% endif %}
-    </nav>
-    <div class="container">
-        <div class="text-side">
-            <h1 style="color: #4a148c;">Available Courses</h1>
-            <div class="course-list">
-                <div class="course-item">
-                    <img src="{% static 'images/database.png' %}" alt="Database Fundamentals" class="course-icon">
-                    <div class="course-info">
-                        <h2><a href="https://www.w3schools.com/sql/" target="_blank">Database Fundamentals</a></h2>
-                        <p>Learn the basics of database design and management, including SQL, data modeling, and more.</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <img src="{% static 'images/architecture.png' %}" alt="Computer Architecture" class="course-icon">
-                    <div class="course-info">
-                        <h2><a href="https://www.geeksforgeeks.org/computer-organization-and-architecture-tutorials/" target="_blank">Computer Architecture</a></h2>
-                        <p>Understand the fundamental concepts of computer systems, including processors, memory, and I/O.</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <img src="{% static 'images/distributed.png' %}" alt="Distributed Computing Systems" class="course-icon">
-                    <div class="course-info">
-                        <h2><a href="https://www.ibm.com/docs/en/txseries/8.2?topic=overview-what-is-distributed-computing" target="_blank">Distributed Computing Systems</a></h2>
-                        <p>Explore the principles and practices of distributed computing and networked systems.</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <img src="{% static 'images/security.png' %}" alt="Cyber Security" class="course-icon">
-                    <div class="course-info">
-                        <h2><a href="https://www.w3schools.com/cybersecurity/" target="_blank">Cyber Security</a></h2>
-                        <p>Gain knowledge in protecting systems, networks, and data from cyber threats and attacks.</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <img src="{% static 'images/networking.png' %}" alt="Networking" class="course-icon">
-                    <div class="course-info">
-                        <h2><a href="https://www.geeksforgeeks.org/computer-network-tutorials/" target="_blank">Networking</a></h2>
-                        <p>Learn about networking protocols, devices, and how to design and manage networks.</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <img src="{% static 'images/development.png' %}" alt="Development" class="course-icon">
-                    <div class="course-info">
-                        <h2><a href="https://www.udemy.com/course/software-engineering-a/" target="_blank">Development</a></h2>
-                        <p>Understand software development methodologies, tools, and best practices for building applications.</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <img src="{% static 'images/programming.png' %}" alt="Programming Skills" class="course-icon">
-                    <div class="course-info">
-                        <h2><a href="https://www.w3schools.com/tutorials/" target="_blank">Programming Skills</a></h2>
-                        <p>Develop programming skills in various languages such as Python, Java, and C++.</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <img src="{% static 'images/project_management.png' %}" alt="Project Management" class="course-icon">
-                    <div class="course-info">
-                        <h2><a href="https://www.open.edu/openlearn/money-business/leadership-management/project-management-the-start-the-project-journey/content-section-0?intro=1" target="_blank">Project Management</a></h2>
-                        <p>Learn about managing projects, including planning, execution, and team coordination.</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <img src="{% static 'images/forensics.png' %}" alt="Computer Forensics Fundamentals" class="course-icon">
-                    <div class="course-info">
-                        <h2><a href="https://mrcet.com/pdf/Lab%20Manuals/IT/R15A0533%20CF.pdf" target="_blank">Computer Forensics Fundamentals</a></h2>
-                        <p>Understand the techniques and tools used in digital forensics to investigate computer crimes.</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <img src="{% static 'images/software_engineering.png' %}" alt="Software Engineering" class="course-icon">
-                    <div class="course-info">
-                        <h2><a href="https://www.geeksforgeeks.org/software-engineering/" target="_blank">Software Engineering</a></h2>
-                        <p>Learn the principles and practices of software engineering, including design, testing, and maintenance.</p>
-                    </div>
-                </div>
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<div class="wrap page-body">
+    <div class="page-head"><h1>Available Courses</h1></div>
+    <div class="cards">
+        <article class="topic">
+            <img src="{% static 'images/database.png' %}" alt="">
+            <div>
+                <h2><a href="https://www.w3schools.com/sql/" target="_blank" rel="noopener">Database Fundamentals</a></h2>
+                <p>Learn the basics of database design and management, including SQL, data modeling, and more.</p>
             </div>
-        </div>
+        </article>
+        <article class="topic">
+            <img src="{% static 'images/architecture.png' %}" alt="">
+            <div>
+                <h2><a href="https://www.geeksforgeeks.org/computer-organization-and-architecture-tutorials/" target="_blank" rel="noopener">Computer Architecture</a></h2>
+                <p>Understand the fundamental concepts of computer systems, including processors, memory, and I/O.</p>
+            </div>
+        </article>
+        <article class="topic">
+            <img src="{% static 'images/distributed.png' %}" alt="">
+            <div>
+                <h2><a href="https://www.ibm.com/docs/en/txseries/8.2?topic=overview-what-is-distributed-computing" target="_blank" rel="noopener">Distributed Computing Systems</a></h2>
+                <p>Explore the principles and practices of distributed computing and networked systems.</p>
+            </div>
+        </article>
+        <article class="topic">
+            <img src="{% static 'images/security.png' %}" alt="">
+            <div>
+                <h2><a href="https://www.w3schools.com/cybersecurity/" target="_blank" rel="noopener">Cyber Security</a></h2>
+                <p>Gain knowledge in protecting systems, networks, and data from cyber threats and attacks.</p>
+            </div>
+        </article>
+        <article class="topic">
+            <img src="{% static 'images/networking.png' %}" alt="">
+            <div>
+                <h2><a href="https://www.geeksforgeeks.org/computer-network-tutorials/" target="_blank" rel="noopener">Networking</a></h2>
+                <p>Learn about networking protocols, devices, and how to design and manage networks.</p>
+            </div>
+        </article>
+        <article class="topic">
+            <img src="{% static 'images/development.png' %}" alt="">
+            <div>
+                <h2><a href="https://www.udemy.com/course/software-engineering-a/" target="_blank" rel="noopener">Development</a></h2>
+                <p>Understand software development methodologies, tools, and best practices for building applications.</p>
+            </div>
+        </article>
+        <article class="topic">
+            <img src="{% static 'images/programming.png' %}" alt="">
+            <div>
+                <h2><a href="https://www.w3schools.com/tutorials/" target="_blank" rel="noopener">Programming Skills</a></h2>
+                <p>Develop programming skills in various languages such as Python, Java, and C++.</p>
+            </div>
+        </article>
+        <article class="topic">
+            <img src="{% static 'images/project_management.png' %}" alt="">
+            <div>
+                <h2><a href="https://www.open.edu/openlearn/money-business/leadership-management/project-management-the-start-the-project-journey/content-section-0?intro=1" target="_blank" rel="noopener">Project Management</a></h2>
+                <p>Learn about managing projects, including planning, execution, and team coordination.</p>
+            </div>
+        </article>
+        <article class="topic">
+            <img src="{% static 'images/forensics.png' %}" alt="">
+            <div>
+                <h2><a href="https://mrcet.com/pdf/Lab%20Manuals/IT/R15A0533%20CF.pdf" target="_blank" rel="noopener">Computer Forensics Fundamentals</a></h2>
+                <p>Understand the techniques and tools used in digital forensics to investigate computer crimes.</p>
+            </div>
+        </article>
+        <article class="topic">
+            <img src="{% static 'images/software_engineering.png' %}" alt="">
+            <div>
+                <h2><a href="https://www.geeksforgeeks.org/software-engineering/" target="_blank" rel="noopener">Software Engineering</a></h2>
+                <p>Learn the principles and practices of software engineering, including design, testing, and maintenance.</p>
+            </div>
+        </article>
     </div>
-</body>
-</html>
-
-
-
+</div>
+{% endblock %}
